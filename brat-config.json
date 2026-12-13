@@ -1,0 +1,30 @@
+{
+  "canvas": {
+    "width": 512,
+    "height": 512,
+    "backgroundColor": "#ffffff"
+  },
+  "typography": {
+    "fontFamily": "'Arial Narrow', Arial, sans-serif",
+    "fontWeight": "400",
+    "baseFontSize": 76,
+    "autoScale": true,
+    "hyphenateLongWords": true,
+    "minFontSize": 24,
+    "maxFontSize": 120,
+    "lineHeight": 1.1,
+    "letterSpacing": "-0.5px",
+    "wordSpacing": "0px"
+  },
+  "layout": {
+    "textAlign": "left",
+    "verticalAlign": "top",
+    "maxCharsPerLine": 15,
+    "paddingX": 48,
+    "offsetY": 0
+  },
+  "aesthetic": {
+    "textColor": "#000000",
+    "blur": 3
+  }
+}

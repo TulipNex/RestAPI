@@ -1,0 +1,2649 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Flora Maker Studio â€” Brat & Smeme Canvas Pro</title>
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+
+  <!-- Google Fonts & Font Awesome -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Bebas+Neue&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    :root {
+      --bg: #09090c;
+      --card-bg: #101015;
+      --card-alt: #16161d;
+      --border: #24242e;
+      --border-bright: #383848;
+      --orange: #ff5500;
+      --orange-hover: #ff6a1a;
+      --orange-glow: rgba(255, 85, 0, 0.25);
+      --lime: #a3e635;
+      --lime-hover: #bef264;
+      --lime-glow: rgba(163, 230, 53, 0.25);
+      --blue: #38bdf8;
+      --white: #ffffff;
+      --white-muted: #cbd5e1;
+      --gray-muted: #838394;
+      --code-bg: #0d0d12;
+      --shadow-box: 4px 4px 0px rgba(0, 0, 0, 0.75);
+      --font-display: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--white);
+      font-family: var(--font-display);
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+      overflow-wrap: break-word;
+      selection-background-color: var(--lime);
+      selection-color: #000;
+    }
+
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--border-bright); border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--lime); }
+
+    /* Checkerboard Canvas Backdrop */
+    .checkerboard {
+      background-color: #121218;
+      background-image: 
+        linear-gradient(45deg, #09090c 25%, transparent 25%),
+        linear-gradient(-45deg, #09090c 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #09090c 75%),
+        linear-gradient(-45deg, transparent 75%, #09090c 75%);
+      background-size: 20px 20px;
+      background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
+    }
+
+    /* Top Studio Header */
+    .studio-header {
+      background: rgba(16, 16, 21, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 2px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      padding: 0.85rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .brand-section {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+    }
+
+    .brand-badge {
+      width: 40px;
+      height: 40px;
+      border-radius: 6px;
+      background: var(--lime);
+      color: #000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-weight: 900;
+      font-size: 1.1rem;
+      box-shadow: 2px 2px 0px var(--white);
+      border: 1px solid var(--white);
+      flex-shrink: 0;
+    }
+
+    .brand-info h1 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
+      line-height: 1.2;
+    }
+
+    .brand-info h1 span {
+      color: var(--lime);
+    }
+
+    .studio-pill {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      font-weight: 800;
+      padding: 0.15rem 0.45rem;
+      border-radius: 3px;
+      background: rgba(163, 230, 53, 0.15);
+      color: var(--lime);
+      border: 1px solid var(--lime);
+      text-transform: uppercase;
+    }
+
+    .brand-info p {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--gray-muted);
+      letter-spacing: 0.02em;
+    }
+
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-nav-back {
+      background: var(--card-alt);
+      border: 1px solid var(--border-bright);
+      color: var(--white);
+      padding: 0.5rem 0.95rem;
+      border-radius: 5px;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      text-decoration: none;
+      transition: all 0.15s;
+    }
+
+    .btn-nav-back:hover {
+      border-color: var(--orange);
+      color: var(--orange);
+      transform: translateY(-1px);
+    }
+
+    .tab-switcher {
+      display: flex;
+      background: var(--bg);
+      padding: 0.25rem;
+      border-radius: 6px;
+      border: 2px solid var(--border);
+      box-shadow: 2px 2px 0px rgba(0, 0, 0, 0.5);
+    }
+
+    .studio-tab-btn {
+      background: transparent;
+      border: none;
+      color: var(--gray-muted);
+      padding: 0.45rem 1rem;
+      font-family: var(--font-display);
+      font-size: 0.82rem;
+      font-weight: 700;
+      border-radius: 4px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      transition: all 0.15s;
+      text-transform: uppercase;
+    }
+
+    .studio-tab-btn:hover {
+      color: var(--white);
+    }
+
+    .studio-tab-btn.active-brat {
+      background: var(--lime);
+      color: #000;
+      box-shadow: 2px 2px 0px var(--white);
+      font-weight: 800;
+    }
+
+    .studio-tab-btn.active-smeme {
+      background: var(--blue);
+      color: #000;
+      box-shadow: 2px 2px 0px var(--white);
+      font-weight: 800;
+    }
+
+    /* Main Container Layout */
+    .studio-container {
+      max-width: 1720px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 1.5rem;
+      display: grid;
+      grid-template-columns: 1fr 1.25fr;
+      gap: 1.5rem;
+      flex: 1;
+    }
+
+    /* Left Control Panel */
+    .studio-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .studio-card {
+      background: var(--card-bg);
+      border: 2px solid var(--border);
+      border-radius: 8px;
+      padding: 1.25rem;
+      box-shadow: var(--shadow-box);
+      transition: border-color 0.15s;
+    }
+
+    .studio-card:hover {
+      border-color: var(--border-bright);
+    }
+
+    .card-title-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1rem;
+      padding-bottom: 0.6rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .card-title {
+      font-size: 0.82rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--white);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .card-title i {
+      color: var(--lime);
+    }
+
+    .card-title.blue i {
+      color: var(--blue);
+    }
+
+    .char-badge {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--gray-muted);
+      background: var(--card-alt);
+      padding: 0.2rem 0.5rem;
+      border-radius: 3px;
+      border: 1px solid var(--border);
+    }
+
+    /* Form Inputs */
+    .studio-textarea {
+      width: 100%;
+      background: var(--code-bg);
+      border: 2px solid var(--border);
+      border-radius: 6px;
+      padding: 0.75rem 0.95rem;
+      color: var(--white);
+      font-family: var(--font-mono);
+      font-size: 0.9rem;
+      line-height: 1.5;
+      outline: none;
+      resize: vertical;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    .studio-textarea:focus {
+      border-color: var(--lime);
+      box-shadow: 0 0 0 3px var(--lime-glow);
+    }
+
+    .studio-input {
+      width: 100%;
+      background: var(--code-bg);
+      border: 2px solid var(--border);
+      border-radius: 5px;
+      padding: 0.65rem 0.85rem;
+      color: var(--white);
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+
+    .studio-input:focus {
+      border-color: var(--lime);
+    }
+
+    .studio-select {
+      width: 100%;
+      background: var(--code-bg);
+      border: 2px solid var(--border);
+      border-radius: 5px;
+      padding: 0.65rem 0.85rem;
+      color: var(--white);
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      outline: none;
+      cursor: pointer;
+    }
+
+    .studio-select:focus {
+      border-color: var(--lime);
+    }
+
+    /* Presets Quick Bar */
+    .presets-row {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-top: 0.75rem;
+    }
+
+    .btn-preset {
+      background: var(--card-alt);
+      border: 1px solid var(--border-bright);
+      color: var(--white-muted);
+      padding: 0.35rem 0.65rem;
+      border-radius: 4px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      font-family: var(--font-mono);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      transition: all 0.15s;
+    }
+
+    .btn-preset:hover {
+      border-color: var(--lime);
+      color: var(--lime);
+      background: rgba(163, 230, 53, 0.08);
+    }
+
+    /* Align & Toggle Buttons */
+    .btn-group-row {
+      display: flex;
+      background: var(--code-bg);
+      padding: 0.2rem;
+      border-radius: 5px;
+      border: 1px solid var(--border);
+    }
+
+    .btn-group-item {
+      flex: 1;
+      background: transparent;
+      border: none;
+      color: var(--gray-muted);
+      padding: 0.45rem 0.5rem;
+      font-family: var(--font-display);
+      font-size: 0.78rem;
+      font-weight: 700;
+      border-radius: 4px;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.15s;
+    }
+
+    .btn-group-item.active {
+      background: var(--lime);
+      color: #000;
+      font-weight: 800;
+      box-shadow: 2px 2px 0px rgba(0, 0, 0, 0.5);
+    }
+
+    .btn-group-item.active-blue {
+      background: var(--blue);
+      color: #000;
+      font-weight: 800;
+      box-shadow: 2px 2px 0px rgba(0, 0, 0, 0.5);
+    }
+
+    /* Slider Rows */
+    .slider-row {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      margin-top: 0.75rem;
+    }
+
+    .slider-label-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.75rem;
+      font-family: var(--font-mono);
+    }
+
+    .slider-label {
+      color: var(--gray-muted);
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .slider-val {
+      color: var(--lime);
+      font-weight: 800;
+    }
+
+    .slider-val.blue {
+      color: var(--blue);
+    }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      width: 100%;
+      height: 6px;
+      background: #181822;
+      border-radius: 3px;
+      outline: none;
+      cursor: pointer;
+      border: 1px solid var(--border);
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 16px;
+      height: 16px;
+      border-radius: 3px;
+      background: var(--lime);
+      border: 2px solid #000;
+      box-shadow: 1px 1px 0px #fff;
+      cursor: pointer;
+      transition: transform 0.1s;
+    }
+
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.15);
+    }
+
+    /* Right Studio Monitor */
+    .studio-monitor {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+      position: sticky;
+      top: 5rem;
+      align-self: start;
+    }
+
+    .monitor-card {
+      background: var(--card-bg);
+      border: 2px solid var(--border);
+      border-radius: 8px;
+      padding: 1.25rem;
+      box-shadow: var(--shadow-box);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .monitor-toolbar {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 1rem;
+      margin-bottom: 1rem;
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .media-mode-toggle {
+      display: flex;
+      background: var(--bg);
+      padding: 0.2rem;
+      border-radius: 5px;
+      border: 1px solid var(--border);
+    }
+
+    .btn-mode-item {
+      background: transparent;
+      border: none;
+      color: var(--gray-muted);
+      padding: 0.35rem 0.75rem;
+      font-size: 0.75rem;
+      font-weight: 700;
+      border-radius: 3px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      transition: all 0.15s;
+    }
+
+    .btn-mode-item.active {
+      background: var(--lime);
+      color: #000;
+      font-weight: 800;
+    }
+
+    .monitor-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-studio-action {
+      padding: 0.45rem 0.85rem;
+      border-radius: 4px;
+      font-family: var(--font-display);
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      transition: all 0.12s;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+    }
+
+    .btn-action-primary {
+      background: var(--lime);
+      color: #000;
+      border: 2px solid var(--white);
+      box-shadow: 2px 2px 0px var(--white);
+    }
+
+    .btn-action-primary:hover {
+      background: var(--lime-hover);
+      transform: translate(-1px, -1px);
+      box-shadow: 3px 3px 0px var(--white);
+    }
+
+    .btn-action-secondary {
+      background: var(--card-alt);
+      color: var(--white);
+      border: 1px solid var(--border-bright);
+    }
+
+    .btn-action-secondary:hover {
+      border-color: var(--white);
+    }
+
+    /* Canvas Screen Frame */
+    .canvas-screen-frame {
+      width: 100%;
+      max-width: 530px;
+      position: relative;
+      border: 2px solid var(--border-bright);
+      border-radius: 6px;
+      padding: 0.5rem;
+      box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.8);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    #mainCanvas {
+      width: 100%;
+      height: auto;
+      max-width: 512px;
+      max-height: 512px;
+      aspect-ratio: 1 / 1;
+      border-radius: 4px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.5);
+      background: #ffffff;
+      display: block;
+    }
+
+    /* Video Frame */
+    .video-preview-wrapper {
+      width: 100%;
+      max-width: 512px;
+      aspect-ratio: 1 / 1;
+      background: #000;
+      border-radius: 4px;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--border);
+    }
+
+    /* Live API Endpoint Bar */
+    .endpoint-export-card {
+      width: 100%;
+      background: var(--code-bg);
+      border: 2px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: var(--shadow-box);
+    }
+
+    .endpoint-export-head {
+      padding: 0.65rem 0.95rem;
+      background: #141418;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--white-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .endpoint-export-actions {
+      display: flex;
+      gap: 0.4rem;
+    }
+
+    .btn-chip {
+      background: var(--card-alt);
+      border: 1px solid var(--border-bright);
+      color: var(--white);
+      padding: 0.25rem 0.55rem;
+      border-radius: 3px;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      transition: all 0.15s;
+    }
+
+    .btn-chip:hover {
+      background: var(--lime);
+      color: #000;
+      border-color: var(--white);
+    }
+
+    .endpoint-url-row {
+      padding: 0.75rem 0.95rem;
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      background: #08080a;
+      overflow-x: auto;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+    }
+
+    .method-pill-maker {
+      background: rgba(163, 230, 53, 0.15);
+      color: var(--lime);
+      border: 1px solid var(--lime);
+      font-weight: 800;
+      font-size: 0.65rem;
+      padding: 0.15rem 0.45rem;
+      border-radius: 3px;
+      flex-shrink: 0;
+    }
+
+    .url-export-text {
+      color: #38bdf8;
+      word-break: break-all;
+      flex: 1;
+    }
+
+    /* Terminal Code Mirror */
+    .terminal-code-box {
+      width: 100%;
+      background: #09090c;
+      border-top: 1px solid var(--border);
+      padding: 0.85rem 1rem;
+      max-height: 200px;
+      overflow-y: auto;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--lime);
+      line-height: 1.5;
+    }
+
+    /* Toast Notification */
+    #studioToast {
+      position: fixed;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      pointer-events: none;
+    }
+
+    .toast-pill {
+      background: var(--card-bg);
+      border: 2px solid var(--border-bright);
+      padding: 0.65rem 1rem;
+      border-radius: 5px;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--white);
+      box-shadow: 4px 4px 0px rgba(0, 0, 0, 0.8);
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      pointer-events: auto;
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .toast-pill.success {
+      border-left: 4px solid var(--lime);
+      color: var(--lime);
+    }
+
+    .toast-pill.error {
+      border-left: 4px solid var(--orange);
+      color: var(--orange);
+    }
+
+    /* Hidden Utility */
+    .hidden {
+      display: none !important;
+    }
+
+    /* ==========================================================================
+       RESPONSIVE DESIGN ADAPTATIONS (Desktop, Tablet, Smartphone)
+       ========================================================================== */
+
+    @media (pointer: coarse) {
+      .btn-preset,
+      .studio-tab-btn,
+      .btn-nav-back,
+      .btn-studio-action,
+      .btn-group-item {
+        min-height: 44px;
+      }
+
+      .studio-input,
+      .studio-select,
+      .studio-textarea {
+        font-size: 16px !important;
+      }
+    }
+
+    /* Tablet (max-width: 1024px) */
+    @media (max-width: 1024px) {
+      .studio-container {
+        grid-template-columns: 1fr;
+        padding: 1rem;
+      }
+
+      .studio-monitor {
+        position: static;
+        order: -1; /* Tampilkan preview canvas di atas pada tablet/mobile agar terlihat langsung */
+      }
+    }
+
+    /* Smartphone (max-width: 640px) */
+    @media (max-width: 640px) {
+      .studio-header {
+        padding: 0.75rem 1rem;
+      }
+
+      .header-controls {
+        width: 100%;
+        justify-content: space-between;
+      }
+
+      .tab-switcher {
+        width: 100%;
+      }
+
+      .studio-tab-btn {
+        flex: 1;
+        justify-content: center;
+      }
+
+      .studio-container {
+        padding: 0.75rem 0.5rem 2rem 0.5rem;
+      }
+
+      .studio-card,
+      .monitor-card {
+        padding: 1rem 0.85rem;
+      }
+
+      .monitor-toolbar {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .monitor-actions {
+        width: 100%;
+        justify-content: stretch;
+      }
+
+      .btn-studio-action {
+        flex: 1;
+        justify-content: center;
+      }
+
+      .endpoint-url-row {
+        flex-direction: column;
+        align-items: stretch;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Studio Navigation Bar -->
+  <header class="studio-header">
+    <div class="brand-section">
+      <div class="brand-badge">FM</div>
+      <div class="brand-info">
+        <h1>Flora <span>Maker Studio</span> <span class="studio-pill">Canvas Pro</span></h1>
+        <p>HIGH-FIDELITY VISUAL CANVAS &amp; CONFIGURATOR</p>
+      </div>
+    </div>
+
+    <div class="header-controls">
+      <a href="/" class="btn-nav-back" title="Kembali ke Developer Console Rest API">
+        <i class="fa-solid fa-arrow-left"></i>
+        <span>API Console</span>
+      </a>
+
+      <div class="tab-switcher">
+        <button id="tabBratBtn" onclick="switchTab('brat')" class="studio-tab-btn active-brat">
+          <i class="fa-solid fa-pen-nib"></i>
+          <span>Brat Stiker</span>
+        </button>
+        <button id="tabSmemeBtn" onclick="switchTab('smeme')" class="studio-tab-btn">
+          <i class="fa-solid fa-face-grin-squint-tears"></i>
+          <span>Smeme (Impact)</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="studio-container">
+
+    <!-- LEFT COLUMN: CONTROLS & SETTINGS -->
+    <div class="studio-panel">
+
+      <!-- BRAT CONTROLS -->
+      <div id="bratControls" class="studio-panel">
+        
+        <!-- Text Input Card -->
+        <div class="studio-card">
+          <div class="card-title-row">
+            <span class="card-title"><i class="fa-solid fa-font"></i> Teks Stiker Brat</span>
+            <span id="bratCharCount" class="char-badge">0 Karakter</span>
+          </div>
+          <textarea id="bratText" rows="3" class="studio-textarea" placeholder="Ketik teks stiker brat di sini (mendukung emoji ðŸ”¥ ðŸ˜‚ âœ¨)...">brat</textarea>
+
+          <div class="presets-row">
+            <span style="font-size:0.7rem; color:var(--gray-muted); font-family:var(--font-mono); align-self:center;">PRESET:</span>
+            <button type="button" class="btn-preset" onclick="applyBratPreset('classic')"><i class="fa-solid fa-bolt"></i> Lime Classic</button>
+            <button type="button" class="btn-preset" onclick="applyBratPreset('white')"><i class="fa-solid fa-circle"></i> White Minimal</button>
+            <button type="button" class="btn-preset" onclick="applyBratPreset('dark')"><i class="fa-solid fa-moon"></i> Cyber Dark</button>
+            <button type="button" class="btn-preset" onclick="applyBratPreset('blurmax')"><i class="fa-solid fa-wand-magic-sparkles"></i> Soft Blur</button>
+          </div>
+        </div>
+
+        <!-- Typography & Alignment Card -->
+        <div class="studio-card">
+          <div class="card-title-row">
+            <span class="card-title"><i class="fa-solid fa-sliders"></i> Tipografi &amp; Tata Huruf</span>
+          </div>
+
+          <div style="margin-bottom: 0.85rem;">
+            <label style="font-size:0.75rem; color:var(--gray-muted); font-family:var(--font-mono); margin-bottom:0.35rem; display:block;">Font Family</label>
+            <select id="bratFontFamily" class="studio-select">
+              <option value="'Arial Narrow', Arial, sans-serif" selected>Arial Narrow (Kondensasi Ringan â€” Rekomendasi)</option>
+              <option value="Arial, Helvetica, sans-serif">Arial / Helvetica Standar</option>
+              <option value="'Helvetica Neue', Helvetica, Arial, sans-serif">Helvetica Neue</option>
+              <option value="system-ui, -apple-system, sans-serif">System UI Clean</option>
+              <option value="Impact, sans-serif">Impact Bold</option>
+            </select>
+          </div>
+
+          <div style="display:grid; grid-template-columns: 1fr 1fr; gap:0.75rem; margin-bottom:0.85rem;">
+            <div>
+              <label style="font-size:0.75rem; color:var(--gray-muted); font-family:var(--font-mono); margin-bottom:0.35rem; display:block;">Ketebalan (Weight)</label>
+              <select id="bratFontWeight" class="studio-select">
+                <option value="400" selected>400 (Regular)</option>
+                <option value="500">500 (Medium)</option>
+                <option value="600">600 (Semi-Bold)</option>
+                <option value="700">700 (Bold)</option>
+              </select>
+            </div>
+            <div>
+              <label style="font-size:0.75rem; color:var(--gray-muted); font-family:var(--font-mono); margin-bottom:0.35rem; display:block;">Perataan (Align)</label>
+              <div class="btn-group-row">
+                <button type="button" onclick="setBratAlign('left')" id="btnAlignLeft" class="btn-group-item active">Kiri</button>
+                <button type="button" onclick="setBratAlign('center')" id="btnAlignCenter" class="btn-group-item">Tengah</button>
+                <button type="button" onclick="setBratAlign('right')" id="btnAlignRight" class="btn-group-item">Kanan</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Auto-Scale & Hyphenation Checkboxes -->
+          <div style="background:var(--code-bg); padding:0.75rem; border-radius:5px; border:1px solid var(--border); display:flex; flex-direction:column; gap:0.5rem;">
+            <label style="display:flex; align-items:center; gap:0.5rem; cursor:pointer; font-size:0.75rem; font-family:var(--font-mono);">
+              <input type="checkbox" id="bratAutoScale" checked style="accent-color:var(--lime);">
+              <span>Auto-scale Penuh (Otomatis memenuhi bidang canvas)</span>
+            </label>
+            <label style="display:flex; align-items:center; gap:0.5rem; cursor:pointer; font-size:0.75rem; font-family:var(--font-mono);">
+              <input type="checkbox" id="bratHyphenate" checked style="accent-color:var(--lime);">
+              <span>Potong kata panjang dengan tanda hubung (<code style="color:var(--lime);">-</code>)</span>
+            </label>
+          </div>
+
+          <!-- Max Chars Slider -->
+          <div class="slider-row">
+            <div class="slider-label-row">
+              <span class="slider-label">
+                <input type="checkbox" id="bratEnableMaxChars" checked style="accent-color:var(--lime); margin-right:4px;">
+                Maks. Karakter per Baris
+              </span>
+              <span id="bratMaxCharsVal" class="slider-val">13 Karakter</span>
+            </div>
+            <input type="range" id="bratMaxChars" min="4" max="30" value="13">
+          </div>
+
+          <!-- Min & Max Font Range -->
+          <div style="display:grid; grid-template-columns: 1fr 1fr; gap:0.75rem; margin-top:0.5rem;">
+            <div class="slider-row">
+              <div class="slider-label-row">
+                <span class="slider-label">Min Font</span>
+                <span id="bratMinFontVal" class="slider-val">24px</span>
+              </div>
+              <input type="range" id="bratMinFont" min="14" max="40" value="24">
+            </div>
+            <div class="slider-row">
+              <div class="slider-label-row">
+                <span class="slider-label">Max Font</span>
+                <span id="bratMaxFontVal" class="slider-val">120px</span>
+              </div>
+              <input type="range" id="bratMaxFont" min="60" max="160" value="120">
+            </div>
+          </div>
+
+          <div id="manualFontSizeWrapper" class="slider-row hidden">
+            <div class="slider-label-row">
+              <span class="slider-label">Ukuran Font Manual</span>
+              <span id="bratManualFontSizeVal" class="slider-val">76px</span>
+            </div>
+            <input type="range" id="bratFontSize" min="20" max="140" value="76">
+          </div>
+        </div>
+
+        <!-- Layout, Padding & Line Height Card -->
+        <div class="studio-card">
+          <div class="card-title-row">
+            <span class="card-title"><i class="fa-solid fa-arrows-up-down-left-right"></i> Tata Letak &amp; Spacing</span>
+          </div>
+
+          <div style="margin-bottom:0.75rem;">
+            <label style="font-size:0.75rem; color:var(--gray-muted); font-family:var(--font-mono); margin-bottom:0.35rem; display:block;">Posisi Vertikal</label>
+            <div class="btn-group-row">
+              <button type="button" onclick="setBratVAlign('top')" id="btnVTop" class="btn-group-item">Atas</button>
+              <button type="button" onclick="setBratVAlign('middle')" id="btnVMiddle" class="btn-group-item active">Tengah (Middle)</button>
+              <button type="button" onclick="setBratVAlign('custom')" id="btnVCustom" class="btn-group-item">Custom Y</button>
+            </div>
+          </div>
+
+          <div style="display:grid; grid-template-columns: 1fr 1fr; gap:0.75rem;">
+            <div class="slider-row">
+              <div class="slider-label-row">
+                <span class="slider-label">Padding Kiri (X)</span>
+                <span id="bratPaddingXVal" class="slider-val">48px</span>
+              </div>
+              <input type="range" id="bratPaddingX" min="10" max="140" value="48">
+            </div>
+            <div class="slider-row">
+              <div class="slider-label-row">
+                <span class="slider-label">Offset Y</span>
+                <span id="bratOffsetYVal" class="slider-val">0px</span>
+              </div>
+              <input type="range" id="bratOffsetY" min="-120" max="120" value="0">
+            </div>
+          </div>
+
+          <div style="display:grid; grid-template-columns: 1fr 1fr; gap:0.75rem; margin-top:0.5rem;">
+            <div class="slider-row">
+              <div class="slider-label-row">
+                <span class="slider-label">Line Height</span>
+                <span id="bratLineHeightVal" class="slider-val">1.10x</span>
+              </div>
+              <input type="range" id="bratLineHeight" min="0.85" max="1.6" step="0.05" value="1.10">
+            </div>
+            <div class="slider-row">
+              <div class="slider-label-row">
+                <span class="slider-label">Letter Spacing</span>
+                <span id="bratLetterSpacingVal" class="slider-val">-0.5px</span>
+              </div>
+              <input type="range" id="bratLetterSpacing" min="-4" max="12" step="0.5" value="-0.5">
+            </div>
+          </div>
+
+          <div class="slider-row" style="margin-top:0.5rem;">
+            <div class="slider-label-row">
+              <span class="slider-label">Word Spacing</span>
+              <span id="bratWordSpacingVal" class="slider-val">0px</span>
+            </div>
+            <input type="range" id="bratWordSpacing" min="-6" max="30" step="1" value="0">
+          </div>
+        </div>
+
+        <!-- Color Palette & Blur Card -->
+        <div class="studio-card">
+          <div class="card-title-row">
+            <span class="card-title"><i class="fa-solid fa-palette"></i> Warna &amp; Efek Blur</span>
+          </div>
+
+          <div style="display:grid; grid-template-columns: 1fr 1fr; gap:0.85rem; margin-bottom:0.75rem;">
+            <div>
+              <label style="font-size:0.75rem; color:var(--gray-muted); font-family:var(--font-mono); margin-bottom:0.35rem; display:block;">Warna Background</label>
+              <div style="display:flex; align-items:center; gap:0.5rem;">
+                <input type="color" id="bratBgColor" value="#8ace00" style="width:36px; height:36px; border-radius:4px; border:1px solid var(--border); background:transparent; cursor:pointer;">
+                <input type="text" id="bratBgColorHex" value="#8ACE00" class="studio-input" style="text-transform:uppercase;">
+              </div>
+            </div>
+            <div>
+              <label style="font-size:0.75rem; color:var(--gray-muted); font-family:var(--font-mono); margin-bottom:0.35rem; display:block;">Warna Teks</label>
+              <div style="display:flex; align-items:center; gap:0.5rem;">
+                <input type="color" id="bratTextColor" value="#000000" style="width:36px; height:36px; border-radius:4px; border:1px solid var(--border); background:transparent; cursor:pointer;">
+                <input type="text" id="bratTextColorHex" value="#000000" class="studio-input" style="text-transform:uppercase;">
+              </div>
+            </div>
+          </div>
+
+          <div class="slider-row">
+            <div class="slider-label-row">
+              <span class="slider-label">Efek Blur Lembut (Brat Aesthetic)</span>
+              <span id="bratBlurVal" class="slider-val">2.0px</span>
+            </div>
+            <input type="range" id="bratBlur" min="0" max="10" step="0.1" value="2.0">
+          </div>
+        </div>
+
+      </div>
+      <!-- END BRAT CONTROLS -->
+
+      <!-- SMEME CONTROLS -->
+      <div id="smemeControls" class="studio-panel hidden">
+
+        <!-- Background Image Upload Card -->
+        <div class="studio-card">
+          <div class="card-title-row">
+            <span class="card-title blue"><i class="fa-solid fa-image"></i> Gambar Latar (Background)</span>
+            <span class="char-badge">PNG / JPG / WEBP</span>
+          </div>
+
+          <div style="display:flex; gap:0.6rem; align-items:center; flex-wrap:wrap;">
+            <label style="flex:1; border:2px dashed var(--border-bright); padding:0.75rem; border-radius:6px; background:var(--code-bg); text-align:center; cursor:pointer; display:inline-flex; align-items:center; justify-content:center; gap:0.5rem; transition:border-color 0.15s;">
+              <input type="file" id="smemeImageUpload" accept="image/*" style="display:none;">
+              <i class="fa-solid fa-cloud-arrow-up" style="color:var(--blue);"></i>
+              <span style="font-size:0.8rem; font-weight:700;">Upload Gambar Sendiri</span>
+            </label>
+            <button type="button" onclick="loadSampleMeme(1)" class="btn-preset"><i class="fa-solid fa-cat"></i> Sample Kucing</button>
+            <button type="button" onclick="loadSampleMeme(2)" class="btn-preset"><i class="fa-solid fa-square"></i> Polos</button>
+          </div>
+        </div>
+
+        <!-- Top & Bottom Meme Texts -->
+        <div class="studio-card">
+          <div class="card-title-row">
+            <span class="card-title blue"><i class="fa-solid fa-align-center"></i> Teks Meme</span>
+          </div>
+
+          <div style="margin-bottom:0.85rem;">
+            <label style="font-size:0.75rem; color:var(--gray-muted); font-family:var(--font-mono); margin-bottom:0.35rem; display:block;">Teks Atas (TOP TEXT)</label>
+            <input type="text" id="smemeTopText" value="KETIKA SENIN TIBA ðŸ˜‚" class="studio-input" style="text-transform:uppercase; font-weight:800;">
+          </div>
+
+          <div>
+            <label style="font-size:0.75rem; color:var(--gray-muted); font-family:var(--font-mono); margin-bottom:0.35rem; display:block;">Teks Bawah (BOTTOM TEXT)</label>
+            <input type="text" id="smemeBottomText" value="TAPI MASIH BELUM GAJIAN ðŸ”¥" class="studio-input" style="text-transform:uppercase; font-weight:800;">
+          </div>
+        </div>
+
+        <!-- Typography & Outline Stroke -->
+        <div class="studio-card">
+          <div class="card-title-row">
+            <span class="card-title blue"><i class="fa-solid fa-pen-ruler"></i> Font &amp; Stroke Outline</span>
+          </div>
+
+          <div style="display:grid; grid-template-columns: 1fr 1fr; gap:0.75rem; margin-bottom:0.85rem;">
+            <div>
+              <label style="font-size:0.75rem; color:var(--gray-muted); font-family:var(--font-mono); margin-bottom:0.35rem; display:block;">Font Family</label>
+              <select id="smemeFontFamily" class="studio-select">
+                <option value="Impact" selected>Impact (Meme Klasik)</option>
+                <option value="'Arial Black', sans-serif">Arial Black</option>
+                <option value="'Bebas Neue', sans-serif">Bebas Neue</option>
+              </select>
+            </div>
+            <div>
+              <label style="font-size:0.75rem; color:var(--gray-muted); font-family:var(--font-mono); margin-bottom:0.35rem; display:block;">Perataan (Align)</label>
+              <div class="btn-group-row">
+                <button type="button" onclick="setSmemeAlign('center')" id="btnSmemeCenter" class="btn-group-item active-blue">Tengah</button>
+                <button type="button" onclick="setSmemeAlign('left')" id="btnSmemeLeft" class="btn-group-item">Kiri</button>
+                <button type="button" onclick="setSmemeAlign('right')" id="btnSmemeRight" class="btn-group-item">Kanan</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="slider-row">
+            <div class="slider-label-row">
+              <span class="slider-label">
+                <input type="checkbox" id="smemeAutoFont" checked style="accent-color:var(--blue); margin-right:4px;">
+                Auto Font Proporsional (9%)
+              </span>
+              <span id="smemeFontSizeVal" class="slider-val blue">46px</span>
+            </div>
+            <input type="range" id="smemeFontSize" min="20" max="100" value="46">
+          </div>
+
+          <div class="slider-row" style="margin-top:0.5rem;">
+            <div class="slider-label-row">
+              <span class="slider-label">Ketebalan Stroke Outline Hitam</span>
+              <span id="smemeStrokeWidthVal" class="slider-val blue">6px</span>
+            </div>
+            <input type="range" id="smemeStrokeWidth" min="1" max="16" value="6">
+          </div>
+
+          <div style="display:grid; grid-template-columns: 1fr 1fr; gap:0.75rem; margin-top:0.5rem;">
+            <div class="slider-row">
+              <div class="slider-label-row">
+                <span class="slider-label">Letter Spacing</span>
+                <span id="smemeLetterSpacingVal" class="slider-val blue">0px</span>
+              </div>
+              <input type="range" id="smemeLetterSpacing" min="-3" max="15" step="0.5" value="0">
+            </div>
+            <div class="slider-row">
+              <div class="slider-label-row">
+                <span class="slider-label">Word Spacing</span>
+                <span id="smemeWordSpacingVal" class="slider-val blue">0px</span>
+              </div>
+              <input type="range" id="smemeWordSpacing" min="-6" max="30" step="1" value="0">
+            </div>
+          </div>
+
+          <div style="display:grid; grid-template-columns: 1fr 1fr; gap:0.85rem; margin-top:0.75rem;">
+            <div>
+              <label style="font-size:0.75rem; color:var(--gray-muted); font-family:var(--font-mono); margin-bottom:0.35rem; display:block;">Warna Teks (Fill)</label>
+              <div style="display:flex; align-items:center; gap:0.5rem;">
+                <input type="color" id="smemeTextColor" value="#ffffff" style="width:36px; height:36px; border-radius:4px; border:1px solid var(--border); background:transparent; cursor:pointer;">
+                <input type="text" id="smemeTextColorHex" value="#FFFFFF" class="studio-input" style="text-transform:uppercase;">
+              </div>
+            </div>
+            <div>
+              <label style="font-size:0.75rem; color:var(--gray-muted); font-family:var(--font-mono); margin-bottom:0.35rem; display:block;">Warna Stroke (Outline)</label>
+              <div style="display:flex; align-items:center; gap:0.5rem;">
+                <input type="color" id="smemeStrokeColor" value="#000000" style="width:36px; height:36px; border-radius:4px; border:1px solid var(--border); background:transparent; cursor:pointer;">
+                <input type="text" id="smemeStrokeColorHex" value="#000000" class="studio-input" style="text-transform:uppercase;">
+              </div>
+            </div>
+          </div>
+
+          <div style="display:grid; grid-template-columns: 1fr 1fr; gap:0.75rem; margin-top:0.75rem;">
+            <div class="slider-row">
+              <div class="slider-label-row">
+                <span class="slider-label">Margin Atas</span>
+                <span id="smemeMarginTopVal" class="slider-val blue">20px</span>
+              </div>
+              <input type="range" id="smemeMarginTop" min="5" max="80" value="20">
+            </div>
+            <div class="slider-row">
+              <div class="slider-label-row">
+                <span class="slider-label">Margin Bawah</span>
+                <span id="smemeMarginBottomVal" class="slider-val blue">20px</span>
+              </div>
+              <input type="range" id="smemeMarginBottom" min="5" max="80" value="20">
+            </div>
+          </div>
+        </div>
+
+      </div>
+      <!-- END SMEME CONTROLS -->
+
+    </div>
+
+    <!-- RIGHT COLUMN: LIVE CANVAS STUDIO & EXPORTER -->
+    <div class="studio-monitor">
+
+      <div class="monitor-card">
+
+        <!-- Monitor Toolbar -->
+        <div class="monitor-toolbar">
+          <!-- Media Mode Selector (Brat only) -->
+          <div id="bratMediaToggleWrap" class="media-mode-toggle">
+            <button type="button" onclick="setPreviewMediaMode('image')" id="btnModeImage" class="btn-mode-item active">
+              <i class="fa-regular fa-image"></i>
+              <span>Stiker PNG</span>
+            </button>
+            <button type="button" onclick="setPreviewMediaMode('video')" id="btnModeVideo" class="btn-mode-item">
+              <i class="fa-solid fa-film"></i>
+              <span>Animasi MP4</span>
+            </button>
+          </div>
+
+          <div class="monitor-actions">
+            <button type="button" onclick="toggleGrid()" id="btnGridToggle" class="btn-studio-action btn-action-secondary" title="Panduan Grid Garis Tengah">
+              <i class="fa-solid fa-table-cells-large"></i> Grid
+            </button>
+            <button type="button" onclick="downloadCanvasImage()" id="btnDownloadImage" class="btn-studio-action btn-action-primary">
+              <i class="fa-solid fa-download"></i> Unduh PNG
+            </button>
+            <button type="button" onclick="downloadBratVideo()" id="btnDownloadVideo" class="btn-studio-action btn-action-primary hidden">
+              <i class="fa-solid fa-download"></i> Unduh MP4
+            </button>
+          </div>
+        </div>
+
+        <!-- Image Canvas Screen -->
+        <div id="imagePreviewBox" class="canvas-screen-frame checkerboard">
+          <canvas id="mainCanvas" width="512" height="512"></canvas>
+          <div id="gridOverlay" class="hidden" style="position:absolute; inset:8px; border:2px dashed rgba(239,68,68,0.4); pointer-events:none;">
+            <div style="width:100%; height:100%; display:flex; align-items:center; justify-content:center;">
+              <div style="width:100%; border-top:1px solid rgba(239,68,68,0.3);"></div>
+            </div>
+            <div style="position:absolute; inset:0; display:flex; align-items:center; justify-content:center;">
+              <div style="height:100%; border-left:1px solid rgba(239,68,68,0.3);"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Video Screen Container (Brat Video Mode) -->
+        <div id="videoPreviewBox" class="canvas-screen-frame checkerboard hidden" style="flex-direction:column;">
+          <div class="video-preview-wrapper">
+            <video id="bratVideoPlayer" autoplay loop muted playsinline controls class="hidden" style="width:100%; height:100%; object-fit:contain;"></video>
+            
+            <div id="videoPlaceholder" style="display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:1.5rem; gap:0.75rem;">
+              <div style="width:54px; height:54px; border-radius:12px; background:rgba(163,230,53,0.15); border:1px solid var(--lime); display:flex; align-items:center; justify-content:center; color:var(--lime); font-size:1.5rem;">
+                <i class="fa-solid fa-video"></i>
+              </div>
+              <div>
+                <p style="font-weight:700; font-size:0.9rem;">Preview Animasi Video Brat (MP4)</p>
+                <p style="font-size:0.75rem; color:var(--gray-muted); margin-top:0.25rem;">Dirender frame kata-demi-kata via Canvas server &amp; FFmpeg.</p>
+              </div>
+              <button type="button" onclick="renderBratVideoPreview()" id="btnStartRenderVideo" class="btn-studio-action btn-action-primary" style="margin-top:0.5rem;">
+                <i class="fa-solid fa-play"></i> <span id="btnRenderVideoText">Render Preview Video MP4</span>
+              </button>
+            </div>
+
+            <!-- Video Loading Spinner -->
+            <div id="videoLoadingOverlay" class="hidden" style="position:absolute; inset:0; background:rgba(9,9,12,0.85); backdrop-filter:blur(4px); display:flex; flex-direction:column; align-items:center; justify-content:center;">
+              <i class="fa-solid fa-spinner fa-spin" style="font-size:2rem; color:var(--lime); margin-bottom:0.75rem;"></i>
+              <p style="font-weight:700; font-size:0.85rem;">Sedang Me-render Video MP4...</p>
+              <p style="font-size:0.72rem; color:var(--gray-muted); margin-top:0.25rem;">Membuat frame kata demi kata &amp; encoding FFmpeg</p>
+            </div>
+          </div>
+
+          <div style="width:100%; display:flex; justify-content:space-between; align-items:center; margin-top:0.75rem; font-family:var(--font-mono); font-size:0.75rem;">
+            <span id="videoStatusMsg" style="color:var(--gray-muted);">Status: Belum di-render</span>
+            <button type="button" onclick="renderBratVideoPreview()" style="background:none; border:none; color:var(--lime); cursor:pointer; font-weight:700;">
+              <i class="fa-solid fa-rotate-right"></i> Render Ulang
+            </button>
+          </div>
+        </div>
+
+        <p style="font-family:var(--font-mono); font-size:0.7rem; color:var(--gray-muted); margin-top:0.85rem; text-align:center;">
+          <i class="fa-solid fa-shield-halved" style="color:var(--lime);"></i> 100% Pixel-Perfect â€” Hasil canvas lokal sama persis dengan backend API.
+        </p>
+
+      </div>
+
+      <!-- Live API Endpoint URL & Code Sync -->
+      <div class="endpoint-export-card">
+        <div class="endpoint-export-head">
+          <span><i class="fa-solid fa-bolt" style="color:var(--orange);"></i> LIVE API ENDPOINT URL</span>
+          <div class="endpoint-export-actions">
+            <button type="button" class="btn-chip" onclick="copyApiUrl()" title="Salin URL pemanggilan API lengkap">
+              <i class="fa-regular fa-copy"></i> Copy URL
+            </button>
+            <a id="btnOpenApiUrl" href="#" target="_blank" class="btn-chip" title="Buka di tab baru">
+              <i class="fa-solid fa-arrow-up-right-from-square"></i> Open
+            </a>
+          </div>
+        </div>
+        <div class="endpoint-url-row">
+          <span class="method-pill-maker">GET</span>
+          <span id="liveApiUrlText" class="url-export-text">https://florago.dnsp.my.id/api/v1/maker/brat?text=brat&amp;format=raw</span>
+        </div>
+      </div>
+
+      <!-- JSON Configuration Sync Card -->
+      <div class="endpoint-export-card">
+        <div class="endpoint-export-head">
+          <span><i class="fa-solid fa-code" style="color:var(--lime);"></i> KONFIGURASI JSON SERVER</span>
+          <div class="endpoint-export-actions">
+            <button type="button" onclick="saveCurrentConfigToServer()" id="btnSaveConfig" class="btn-chip" style="background:var(--lime); color:#000; border-color:var(--white); font-weight:800;">
+              <i class="fa-solid fa-floppy-disk"></i> <span id="saveBtnText">Simpan ke Server</span>
+            </button>
+            <button type="button" onclick="copyJsonToClipboard()" id="btnCopyJson" class="btn-chip">
+              <i class="fa-regular fa-copy"></i> <span id="copyBtnText">Salin JSON</span>
+            </button>
+            <button type="button" onclick="downloadJsonFile()" class="btn-chip">
+              <i class="fa-solid fa-download"></i> Unduh File
+            </button>
+          </div>
+        </div>
+        <div class="terminal-code-box">
+          <pre id="jsonOutput"></pre>
+        </div>
+      </div>
+
+    </div>
+
+  </main>
+
+  <script>
+    let currentTab = 'brat';
+    let showGrid = false;
+    let sampleMemeImage = null;
+
+    const canvas = document.getElementById('mainCanvas');
+    const ctx = canvas.getContext('2d');
+
+    const elBratText = document.getElementById('bratText');
+    const elBratFontFamily = document.getElementById('bratFontFamily');
+    const elBratFontWeight = document.getElementById('bratFontWeight');
+    const elBratFontSize = document.getElementById('bratFontSize');
+    const elBratManualFontSizeVal = document.getElementById('bratManualFontSizeVal');
+    const manualFontSizeWrapper = document.getElementById('manualFontSizeWrapper');
+    const elBratAutoScale = document.getElementById('bratAutoScale');
+    const elBratHyphenate = document.getElementById('bratHyphenate');
+    const elBratMaxChars = document.getElementById('bratMaxChars');
+    const elBratMaxCharsVal = document.getElementById('bratMaxCharsVal');
+    const elBratEnableMaxChars = document.getElementById('bratEnableMaxChars');
+    const elBratMinFont = document.getElementById('bratMinFont');
+    const elBratMinFontVal = document.getElementById('bratMinFontVal');
+    const elBratMaxFont = document.getElementById('bratMaxFont');
+    const elBratMaxFontVal = document.getElementById('bratMaxFontVal');
+    const elBratLineHeight = document.getElementById('bratLineHeight');
+    const elBratLineHeightVal = document.getElementById('bratLineHeightVal');
+    const elBratLetterSpacing = document.getElementById('bratLetterSpacing');
+    const elBratLetterSpacingVal = document.getElementById('bratLetterSpacingVal');
+    const elBratWordSpacing = document.getElementById('bratWordSpacing');
+    const elBratWordSpacingVal = document.getElementById('bratWordSpacingVal');
+    const elBratPaddingX = document.getElementById('bratPaddingX');
+    const elBratPaddingXVal = document.getElementById('bratPaddingXVal');
+    const elBratOffsetY = document.getElementById('bratOffsetY');
+    const elBratOffsetYVal = document.getElementById('bratOffsetYVal');
+    const elBratBgColor = document.getElementById('bratBgColor');
+    const elBratBgColorHex = document.getElementById('bratBgColorHex');
+    const elBratTextColor = document.getElementById('bratTextColor');
+    const elBratTextColorHex = document.getElementById('bratTextColorHex');
+    const elBratBlur = document.getElementById('bratBlur');
+    const elBratBlurVal = document.getElementById('bratBlurVal');
+    const elBratCharCount = document.getElementById('bratCharCount');
+
+    let bratAlign = 'left';
+    let bratVAlign = 'middle';
+
+    const elSmemeTopText = document.getElementById('smemeTopText');
+    const elSmemeBottomText = document.getElementById('smemeBottomText');
+    const elSmemeFontFamily = document.getElementById('smemeFontFamily');
+    const elSmemeFontSize = document.getElementById('smemeFontSize');
+    const elSmemeFontSizeVal = document.getElementById('smemeFontSizeVal');
+    const elSmemeAutoFont = document.getElementById('smemeAutoFont');
+    const elSmemeStrokeWidth = document.getElementById('smemeStrokeWidth');
+    const elSmemeStrokeWidthVal = document.getElementById('smemeStrokeWidthVal');
+    const elSmemeLetterSpacing = document.getElementById('smemeLetterSpacing');
+    const elSmemeLetterSpacingVal = document.getElementById('smemeLetterSpacingVal');
+    const elSmemeWordSpacing = document.getElementById('smemeWordSpacing');
+    const elSmemeWordSpacingVal = document.getElementById('smemeWordSpacingVal');
+    const elSmemeTextColor = document.getElementById('smemeTextColor');
+    const elSmemeTextColorHex = document.getElementById('smemeTextColorHex');
+    const elSmemeStrokeColor = document.getElementById('smemeStrokeColor');
+    const elSmemeStrokeColorHex = document.getElementById('smemeStrokeColorHex');
+    const elSmemeMarginTop = document.getElementById('smemeMarginTop');
+    const elSmemeMarginTopVal = document.getElementById('smemeMarginTopVal');
+    const elSmemeMarginBottom = document.getElementById('smemeMarginBottom');
+    const elSmemeMarginBottomVal = document.getElementById('smemeMarginBottomVal');
+    const elSmemeImageUpload = document.getElementById('smemeImageUpload');
+
+    let smemeAlign = 'center';
+
+    function switchTab(tab) {
+      currentTab = tab;
+      const bratBtn = document.getElementById('tabBratBtn');
+      const smemeBtn = document.getElementById('tabSmemeBtn');
+      const bratCtrl = document.getElementById('bratControls');
+      const smemeCtrl = document.getElementById('smemeControls');
+      const mediaToggleWrap = document.getElementById('bratMediaToggleWrap');
+      const saveBtn = document.getElementById('btnSaveConfig');
+      const saveBtnText = document.getElementById('saveBtnText');
+
+      if (tab === 'brat') {
+        bratBtn.className = 'studio-tab-btn active-brat';
+        smemeBtn.className = 'studio-tab-btn';
+        bratCtrl.classList.remove('hidden');
+        smemeCtrl.classList.add('hidden');
+        if (mediaToggleWrap) mediaToggleWrap.classList.remove('hidden');
+        if (saveBtnText) saveBtnText.textContent = 'Simpan Konfigurasi ke Server';
+        if (saveBtn) {
+          saveBtn.style.background = 'var(--lime)';
+          saveBtn.style.color = '#000';
+        }
+      } else {
+        smemeBtn.className = 'studio-tab-btn active-smeme';
+        bratBtn.className = 'studio-tab-btn';
+        smemeCtrl.classList.remove('hidden');
+        bratCtrl.classList.add('hidden');
+        if (mediaToggleWrap) mediaToggleWrap.classList.add('hidden');
+        if (previewMediaMode === 'video') {
+          setPreviewMediaMode('image');
+        }
+        if (saveBtnText) saveBtnText.textContent = 'Simpan Konfigurasi ke Server';
+        if (saveBtn) {
+          saveBtn.style.background = 'var(--blue)';
+          saveBtn.style.color = '#000';
+        }
+        if (!sampleMemeImage) {
+          loadSampleMeme(1);
+        }
+      }
+      render();
+    }
+
+    let previewMediaMode = 'image';
+    let lastBratVideoDataUrl = '';
+
+    function setPreviewMediaMode(mode) {
+      previewMediaMode = mode;
+      const btnImg = document.getElementById('btnModeImage');
+      const btnVid = document.getElementById('btnModeVideo');
+      const imgBox = document.getElementById('imagePreviewBox');
+      const vidBox = document.getElementById('videoPreviewBox');
+      const btnDlImg = document.getElementById('btnDownloadImage');
+      const btnDlVid = document.getElementById('btnDownloadVideo');
+      const gridBtn = document.getElementById('btnGridToggle');
+
+      if (mode === 'video') {
+        btnVid.className = 'btn-mode-item active';
+        btnImg.className = 'btn-mode-item';
+        imgBox.classList.add('hidden');
+        vidBox.classList.remove('hidden');
+        vidBox.classList.add('flex');
+        btnDlImg.classList.add('hidden');
+        if (lastBratVideoDataUrl) {
+          btnDlVid.classList.remove('hidden');
+          btnDlVid.classList.add('inline-flex');
+        }
+        gridBtn.classList.add('hidden');
+      } else {
+        btnImg.className = 'btn-mode-item active';
+        btnVid.className = 'btn-mode-item';
+        imgBox.classList.remove('hidden');
+        vidBox.classList.add('hidden');
+        vidBox.classList.remove('flex');
+        btnDlImg.classList.remove('hidden');
+        btnDlVid.classList.add('hidden');
+        gridBtn.classList.remove('hidden');
+      }
+      updateLiveApiUrl();
+    }
+
+    async function renderBratVideoPreview() {
+      const text = elBratText.value.trim() || 'brat';
+      const player = document.getElementById('bratVideoPlayer');
+      const placeholder = document.getElementById('videoPlaceholder');
+      const overlay = document.getElementById('videoLoadingOverlay');
+      const statusMsg = document.getElementById('videoStatusMsg');
+      const btnDl = document.getElementById('btnDownloadVideo');
+
+      overlay.classList.remove('hidden');
+      statusMsg.textContent = 'Status: Mengirim permintaan render ke server FFmpeg...';
+
+      const apiKey = localStorage.getItem('flora_api_key') || '';
+
+      try {
+        const res = await fetch('/api/v1/maker/brat', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            ...(apiKey ? { 'X-API-Key': apiKey } : {})
+          },
+          body: JSON.stringify({
+            text: text,
+            type: 'video',
+            format: 'json'
+          })
+        });
+
+        const data = await res.json();
+        overlay.classList.add('hidden');
+
+        if (!res.ok || !data.success) {
+          statusMsg.textContent = 'Status: Gagal - ' + (data.error || 'Server error');
+          showToast(data.error || 'Gagal me-render video', 'error');
+          return;
+        }
+
+        lastBratVideoDataUrl = data.data_url;
+        player.src = data.data_url;
+        player.classList.remove('hidden');
+        placeholder.classList.add('hidden');
+        btnDl.classList.remove('hidden');
+        btnDl.classList.add('inline-flex');
+        statusMsg.textContent = `Status: Berhasil (${(data.size_bytes / 1024).toFixed(1)} KB)`;
+        showToast('Video MP4 berhasil dirender!', 'success');
+      } catch (err) {
+        overlay.classList.add('hidden');
+        statusMsg.textContent = 'Status: Gagal koneksi (' + err.message + ')';
+        showToast('Gagal memanggil API video', 'error');
+      }
+    }
+
+    function downloadBratVideo() {
+      if (!lastBratVideoDataUrl) return;
+      const a = document.createElement('a');
+      a.href = lastBratVideoDataUrl;
+      a.download = `brat-${Date.now()}.mp4`;
+      a.click();
+    }
+
+    function setBratAlign(align) {
+      bratAlign = align;
+      document.getElementById('btnAlignLeft').className = align === 'left' ? 'btn-group-item active' : 'btn-group-item';
+      document.getElementById('btnAlignCenter').className = align === 'center' ? 'btn-group-item active' : 'btn-group-item';
+      document.getElementById('btnAlignRight').className = align === 'right' ? 'btn-group-item active' : 'btn-group-item';
+      render();
+    }
+
+    function setBratVAlign(valign) {
+      bratVAlign = valign;
+      document.getElementById('btnVTop').className = valign === 'top' ? 'btn-group-item active' : 'btn-group-item';
+      document.getElementById('btnVMiddle').className = valign === 'middle' ? 'btn-group-item active' : 'btn-group-item';
+      document.getElementById('btnVCustom').className = valign === 'custom' ? 'btn-group-item active' : 'btn-group-item';
+      render();
+    }
+
+    function setSmemeAlign(align) {
+      smemeAlign = align;
+      document.getElementById('btnSmemeCenter').className = align === 'center' ? 'btn-group-item active-blue' : 'btn-group-item';
+      document.getElementById('btnSmemeLeft').className = align === 'left' ? 'btn-group-item active-blue' : 'btn-group-item';
+      document.getElementById('btnSmemeRight').className = align === 'right' ? 'btn-group-item active-blue' : 'btn-group-item';
+      render();
+    }
+
+    function toggleGrid() {
+      showGrid = !showGrid;
+      const overlay = document.getElementById('gridOverlay');
+      const btn = document.getElementById('btnGridToggle');
+      if (showGrid) {
+        overlay.classList.remove('hidden');
+        btn.style.borderColor = 'var(--lime)';
+        btn.style.color = 'var(--lime)';
+      } else {
+        overlay.classList.add('hidden');
+        btn.style.borderColor = '';
+        btn.style.color = '';
+      }
+    }
+
+    function applyBratPreset(name) {
+      if (name === 'classic') {
+        elBratBgColor.value = '#8ace00';
+        elBratBgColorHex.value = '#8ACE00';
+        elBratTextColor.value = '#000000';
+        elBratTextColorHex.value = '#000000';
+        elBratBlur.value = '2.0';
+        elBratBlurVal.textContent = '2.0px';
+      } else if (name === 'white') {
+        elBratBgColor.value = '#ffffff';
+        elBratBgColorHex.value = '#FFFFFF';
+        elBratTextColor.value = '#000000';
+        elBratTextColorHex.value = '#000000';
+        elBratBlur.value = '1.5';
+        elBratBlurVal.textContent = '1.5px';
+      } else if (name === 'dark') {
+        elBratBgColor.value = '#09090c';
+        elBratBgColorHex.value = '#09090C';
+        elBratTextColor.value = '#a3e635';
+        elBratTextColorHex.value = '#A3E635';
+        elBratBlur.value = '1.8';
+        elBratBlurVal.textContent = '1.8px';
+      } else if (name === 'blurmax') {
+        elBratBlur.value = '4.5';
+        elBratBlurVal.textContent = '4.5px';
+      }
+      render();
+      showToast(`Preset "${name}" diterapkan!`, 'success');
+    }
+
+    function wrapLinesWithHyphen(ctx, text, maxWidth, allowHyphen = true, maxCharsPerLine = 0) {
+      const explicitLines = text.split(/\r?\n/);
+      const lines = [];
+
+      for (const line of explicitLines) {
+        if (!line.trim()) {
+          lines.push('');
+          continue;
+        }
+
+        const words = line.split(/\s+/);
+        let currentLine = '';
+
+        for (let i = 0; i < words.length; i++) {
+          let word = words[i];
+          const testLine = currentLine ? currentLine + ' ' + word : word;
+          const exceedCharLimit = maxCharsPerLine > 0 && testLine.length > maxCharsPerLine;
+
+          if (ctx.measureText(testLine).width <= maxWidth && !exceedCharLimit) {
+            currentLine = testLine;
+          } else {
+            if (currentLine) {
+              lines.push(currentLine);
+              currentLine = '';
+            }
+
+            const wordCharLimit = maxCharsPerLine > 0 && word.length > maxCharsPerLine;
+            if (ctx.measureText(word).width > maxWidth || wordCharLimit) {
+              if (allowHyphen) {
+                let chunk = '';
+                const hyphenWidth = ctx.measureText('-').width;
+
+                for (let c = 0; c < word.length; c++) {
+                  const char = word[c];
+                  const testChunk = chunk + char;
+                  const chunkCharLimit = maxCharsPerLine > 0 && testChunk.length >= maxCharsPerLine;
+
+                  if (ctx.measureText(testChunk).width + hyphenWidth <= maxWidth && !chunkCharLimit) {
+                    chunk = testChunk;
+                  } else {
+                    if (chunk) {
+                      lines.push(chunk + '-');
+                      chunk = char;
+                    } else {
+                      chunk = char;
+                    }
+                  }
+                }
+                currentLine = chunk;
+              } else {
+                let chunk = '';
+                for (let c = 0; c < word.length; c++) {
+                  const char = word[c];
+                  const testChunk = chunk + char;
+                  const chunkCharLimit = maxCharsPerLine > 0 && testChunk.length > maxCharsPerLine;
+                  if (ctx.measureText(testChunk).width <= maxWidth && !chunkCharLimit) {
+                    chunk = testChunk;
+                  } else {
+                    lines.push(chunk);
+                    chunk = char;
+                  }
+                }
+                currentLine = chunk;
+              }
+            } else {
+              currentLine = word;
+            }
+          }
+        }
+
+        if (currentLine) {
+          lines.push(currentLine);
+        }
+      }
+
+      return lines;
+    }
+
+    function renderBrat() {
+      const text = elBratText.value || 'brat';
+      elBratCharCount.textContent = text.length + ' Karakter';
+
+      const fontFamily = elBratFontFamily.value;
+      const fontWeight = elBratFontWeight.value;
+      const autoScale = elBratAutoScale.checked;
+      const allowHyphen = elBratHyphenate.checked;
+      const maxCharsPerLine = elBratEnableMaxChars.checked ? parseInt(elBratMaxChars.value, 10) : 0;
+      const minFont = parseInt(elBratMinFont.value, 10);
+      const maxFont = parseInt(elBratMaxFont.value, 10);
+      const lineHeightMultiplier = parseFloat(elBratLineHeight.value);
+      const letterSpacing = parseFloat(elBratLetterSpacing.value);
+      const wordSpacing = parseFloat(elBratWordSpacing.value);
+      const paddingX = parseInt(elBratPaddingX.value, 10);
+      const offsetY = parseInt(elBratOffsetY.value, 10);
+      const bgColor = elBratBgColor.value;
+      const textColor = elBratTextColor.value;
+      const blurRadius = parseFloat(elBratBlur.value);
+
+      ctx.save();
+      ctx.fillStyle = bgColor;
+      ctx.fillRect(0, 0, 512, 512);
+
+      const maxTextWidth = 512 - (paddingX * 2);
+      const maxTextHeight = 512 - 96;
+
+      let chosenFontSize = parseInt(elBratFontSize.value, 10);
+      let chosenLines = [];
+      let chosenLineHeight = 0;
+
+      if (autoScale) {
+        for (let size = maxFont; size >= minFont; size -= 2) {
+          ctx.font = `${fontWeight} ${size}px ${fontFamily}`;
+          ctx.letterSpacing = `${letterSpacing}px`;
+          ctx.wordSpacing = `${wordSpacing}px`;
+
+          const lines = wrapLinesWithHyphen(ctx, text, maxTextWidth, allowHyphen, maxCharsPerLine);
+          const currentLineHeight = size * lineHeightMultiplier;
+          const totalHeight = lines.length * currentLineHeight;
+
+          let lineTooWide = false;
+          for (const l of lines) {
+            if (ctx.measureText(l).width > maxTextWidth) {
+              lineTooWide = true;
+              break;
+            }
+          }
+
+          if (!lineTooWide && totalHeight <= maxTextHeight) {
+            chosenFontSize = size;
+            chosenLines = lines;
+            chosenLineHeight = currentLineHeight;
+            break;
+          }
+
+          if (size <= minFont) {
+            chosenFontSize = minFont;
+            chosenLines = lines;
+            chosenLineHeight = currentLineHeight;
+          }
+        }
+      } else {
+        ctx.font = `${fontWeight} ${chosenFontSize}px ${fontFamily}`;
+        ctx.letterSpacing = `${letterSpacing}px`;
+        ctx.wordSpacing = `${wordSpacing}px`;
+        chosenLines = wrapLinesWithHyphen(ctx, text, maxTextWidth, allowHyphen, maxCharsPerLine);
+        chosenLineHeight = chosenFontSize * lineHeightMultiplier;
+      }
+
+      ctx.font = `${fontWeight} ${chosenFontSize}px ${fontFamily}`;
+      ctx.letterSpacing = `${letterSpacing}px`;
+      ctx.wordSpacing = `${wordSpacing}px`;
+      ctx.fillStyle = textColor;
+      ctx.textAlign = bratAlign;
+      ctx.textBaseline = 'alphabetic';
+
+      const totalBlockHeight = chosenLines.length * chosenLineHeight;
+      let startY = 48 + chosenFontSize * 0.85;
+
+      if (bratVAlign === 'middle') {
+        const centerY = (512 - totalBlockHeight) / 2;
+        startY = centerY + chosenFontSize * 0.85 + offsetY;
+      } else if (bratVAlign === 'custom') {
+        startY = 48 + chosenFontSize * 0.85 + offsetY;
+      } else {
+        startY = 48 + chosenFontSize * 0.85 + offsetY;
+      }
+
+      let drawX = paddingX;
+      if (bratAlign === 'center') {
+        drawX = 512 / 2;
+      } else if (bratAlign === 'right') {
+        drawX = 512 - paddingX;
+      }
+
+      for (let i = 0; i < chosenLines.length; i++) {
+        const lineText = chosenLines[i];
+        const lineY = startY + (i * chosenLineHeight);
+        ctx.fillText(lineText, drawX, lineY);
+      }
+
+      ctx.restore();
+
+      if (blurRadius > 0) {
+        applyGaussianBlur(ctx, 512, 512, blurRadius);
+      }
+    }
+
+    function applyGaussianBlur(ctx, width, height, radius) {
+      if (radius <= 0) return;
+      const imgData = ctx.getImageData(0, 0, width, height);
+      const data = imgData.data;
+
+      function boxesForGauss(sigma, n) {
+        const wIdeal = Math.sqrt((12 * sigma * sigma / n) + 1);
+        let wl = Math.floor(wIdeal);
+        if (wl % 2 === 0) wl--;
+        const wu = wl + 2;
+        const mIdeal = (12 * sigma * sigma - n * wl * wl - 4 * n * wl - 3 * n) / (-4 * wl - 4);
+        const m = Math.round(mIdeal);
+        const sizes = [];
+        for (let i = 0; i < n; i++) sizes.push(i < m ? wl : wu);
+        return sizes;
+      }
+
+      function boxBlurH(scl, tcl, w, h, r) {
+        const iarr = 1 / (r + r + 1);
+        for (let i = 0; i < h; i++) {
+          let ti = i * w;
+          let li = ti;
+          let ri = ti + r;
+          const fv0 = scl[ti * 4];
+          const fv1 = scl[ti * 4 + 1];
+          const fv2 = scl[ti * 4 + 2];
+          const fv3 = scl[ti * 4 + 3];
+          const lv0 = scl[(ti + w - 1) * 4];
+          const lv1 = scl[(ti + w - 1) * 4 + 1];
+          const lv2 = scl[(ti + w - 1) * 4 + 2];
+          const lv3 = scl[(ti + w - 1) * 4 + 3];
+          let val0 = (r + 1) * fv0;
+          let val1 = (r + 1) * fv1;
+          let val2 = (r + 1) * fv2;
+          let val3 = (r + 1) * fv3;
+
+          for (let j = 0; j < r; j++) {
+            val0 += scl[(ti + j) * 4];
+            val1 += scl[(ti + j) * 4 + 1];
+            val2 += scl[(ti + j) * 4 + 2];
+            val3 += scl[(ti + j) * 4 + 3];
+          }
+
+          for (let j = 0; j <= r; j++) {
+            val0 += scl[ri * 4] - fv0;
+            val1 += scl[ri * 4 + 1] - fv1;
+            val2 += scl[ri * 4 + 2] - fv2;
+            val3 += scl[ri * 4 + 3] - fv3;
+            ri++;
+            tcl[ti * 4] = val0 * iarr;
+            tcl[ti * 4 + 1] = val1 * iarr;
+            tcl[ti * 4 + 2] = val2 * iarr;
+            tcl[ti * 4 + 3] = val3 * iarr;
+            ti++;
+          }
+
+          for (let j = r + 1; j < w - r; j++) {
+            val0 += scl[ri * 4] - scl[li * 4];
+            val1 += scl[ri * 4 + 1] - scl[li * 4 + 1];
+            val2 += scl[ri * 4 + 2] - scl[li * 4 + 2];
+            val3 += scl[ri * 4 + 3] - scl[li * 4 + 3];
+            ri++;
+            li++;
+            tcl[ti * 4] = val0 * iarr;
+            tcl[ti * 4 + 1] = val1 * iarr;
+            tcl[ti * 4 + 2] = val2 * iarr;
+            tcl[ti * 4 + 3] = val3 * iarr;
+            ti++;
+          }
+
+          for (let j = w - r; j < w; j++) {
+            val0 += lv0 - scl[li * 4];
+            val1 += lv1 - scl[li * 4 + 1];
+            val2 += lv2 - scl[li * 4 + 2];
+            val3 += lv3 - scl[li * 4 + 3];
+            li++;
+            tcl[ti * 4] = val0 * iarr;
+            tcl[ti * 4 + 1] = val1 * iarr;
+            tcl[ti * 4 + 2] = val2 * iarr;
+            tcl[ti * 4 + 3] = val3 * iarr;
+            ti++;
+          }
+        }
+      }
+
+      function boxBlurT(scl, tcl, w, h, r) {
+        const iarr = 1 / (r + r + 1);
+        for (let i = 0; i < w; i++) {
+          let ti = i;
+          let li = ti;
+          let ri = ti + r * w;
+          const fv0 = scl[ti * 4];
+          const fv1 = scl[ti * 4 + 1];
+          const fv2 = scl[ti * 4 + 2];
+          const fv3 = scl[ti * 4 + 3];
+          const lv0 = scl[(ti + w * (h - 1)) * 4];
+          const lv1 = scl[(ti + w * (h - 1)) * 4 + 1];
+          const lv2 = scl[(ti + w * (h - 1)) * 4 + 2];
+          const lv3 = scl[(ti + w * (h - 1)) * 4 + 3];
+          let val0 = (r + 1) * fv0;
+          let val1 = (r + 1) * fv1;
+          let val2 = (r + 1) * fv2;
+          let val3 = (r + 1) * fv3;
+
+          for (let j = 0; j < r; j++) {
+            val0 += scl[(ti + j * w) * 4];
+            val1 += scl[(ti + j * w) * 4 + 1];
+            val2 += scl[(ti + j * w) * 4 + 2];
+            val3 += scl[(ti + j * w) * 4 + 3];
+          }
+
+          for (let j = 0; j <= r; j++) {
+            val0 += scl[ri * 4] - fv0;
+            val1 += scl[ri * 4 + 1] - fv1;
+            val2 += scl[ri * 4 + 2] - fv2;
+            val3 += scl[ri * 4 + 3] - fv3;
+            ri += w;
+            tcl[ti * 4] = val0 * iarr;
+            tcl[ti * 4 + 1] = val1 * iarr;
+            tcl[ti * 4 + 2] = val2 * iarr;
+            tcl[ti * 4 + 3] = val3 * iarr;
+            ti += w;
+          }
+
+          for (let j = r + 1; j < h - r; j++) {
+            val0 += scl[ri * 4] - scl[li * 4];
+            val1 += scl[ri * 4 + 1] - scl[li * 4 + 1];
+            val2 += scl[ri * 4 + 2] - scl[li * 4 + 2];
+            val3 += scl[ri * 4 + 3] - scl[li * 4 + 3];
+            li += w;
+            ri += w;
+            tcl[ti * 4] = val0 * iarr;
+            tcl[ti * 4 + 1] = val1 * iarr;
+            tcl[ti * 4 + 2] = val2 * iarr;
+            tcl[ti * 4 + 3] = val3 * iarr;
+            ti += w;
+          }
+
+          for (let j = h - r; j < h; j++) {
+            val0 += lv0 - scl[li * 4];
+            val1 += lv1 - scl[li * 4 + 1];
+            val2 += lv2 - scl[li * 4 + 2];
+            val3 += lv3 - scl[li * 4 + 3];
+            li += w;
+            tcl[ti * 4] = val0 * iarr;
+            tcl[ti * 4 + 1] = val1 * iarr;
+            tcl[ti * 4 + 2] = val2 * iarr;
+            tcl[ti * 4 + 3] = val3 * iarr;
+            ti += w;
+          }
+        }
+      }
+
+      const bxs = boxesForGauss(radius, 3);
+      const copy = new Uint8ClampedArray(data);
+      for (let i = 0; i < 3; i++) {
+        const r = Math.floor((bxs[i] - 1) / 2);
+        boxBlurH(copy, data, width, height, r);
+        boxBlurT(data, copy, width, height, r);
+      }
+
+      ctx.putImageData(imgData, 0, 0);
+    }
+
+    function renderSmeme() {
+      const topText = elSmemeTopText.value;
+      const bottomText = elSmemeBottomText.value;
+      const fontFamily = elSmemeFontFamily.value;
+      const autoFont = elSmemeAutoFont.checked;
+      let fontSize = parseInt(elSmemeFontSize.value, 10);
+      const strokeWidth = parseInt(elSmemeStrokeWidth.value, 10);
+      const letterSpacing = parseFloat(elSmemeLetterSpacing.value);
+      const wordSpacing = parseFloat(elSmemeWordSpacing.value);
+      const textColor = elSmemeTextColor.value;
+      const strokeColor = elSmemeStrokeColor.value;
+      const marginTop = parseInt(elSmemeMarginTop.value, 10);
+      const marginBottom = parseInt(elSmemeMarginBottom.value, 10);
+
+      ctx.save();
+      ctx.clearRect(0, 0, 512, 512);
+
+      if (sampleMemeImage && sampleMemeImage.complete && sampleMemeImage.naturalWidth > 0) {
+        ctx.drawImage(sampleMemeImage, 0, 0, 512, 512);
+      } else {
+        ctx.fillStyle = '#1e293b';
+        ctx.fillRect(0, 0, 512, 512);
+        ctx.fillStyle = '#475569';
+        ctx.font = '700 16px "Space Grotesk", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('Upload Foto atau Pilih Sample Meme', 256, 256);
+      }
+
+      if (autoFont) {
+        fontSize = Math.round(512 * 0.09);
+        elSmemeFontSizeVal.textContent = fontSize + 'px';
+      }
+
+      ctx.font = `900 ${fontSize}px ${fontFamily}`;
+      ctx.letterSpacing = `${letterSpacing}px`;
+      ctx.wordSpacing = `${wordSpacing}px`;
+      ctx.textAlign = smemeAlign;
+      ctx.textBaseline = 'top';
+      ctx.fillStyle = textColor;
+      ctx.strokeStyle = strokeColor;
+      ctx.lineWidth = strokeWidth;
+      ctx.lineJoin = 'miter';
+      ctx.miterLimit = 2;
+
+      let drawX = 256;
+      if (smemeAlign === 'left') drawX = 24;
+      if (smemeAlign === 'right') drawX = 512 - 24;
+
+      function drawMemeText(str, x, y) {
+        if (!str) return;
+        const maxW = 512 - 48;
+        const words = str.split(' ');
+        let cur = '';
+        const lines = [];
+        for (const w of words) {
+          const t = cur ? cur + ' ' + w : w;
+          if (ctx.measureText(t).width <= maxW) {
+            cur = t;
+          } else {
+            if (cur) lines.push(cur);
+            cur = w;
+          }
+        }
+        if (cur) lines.push(cur);
+
+        const lh = fontSize * 1.15;
+        for (let i = 0; i < lines.length; i++) {
+          const ly = y + (i * lh);
+          if (strokeWidth > 0) ctx.strokeText(lines[i], x, ly);
+          ctx.fillText(lines[i], x, ly);
+        }
+      }
+
+      if (topText) {
+        drawMemeText(topText, drawX, marginTop);
+      }
+
+      if (bottomText) {
+        ctx.textBaseline = 'bottom';
+        const words = bottomText.split(' ');
+        let cur = '';
+        const lines = [];
+        for (const w of words) {
+          const t = cur ? cur + ' ' + w : w;
+          if (ctx.measureText(t).width <= 512 - 48) {
+            cur = t;
+          } else {
+            if (cur) lines.push(cur);
+            cur = w;
+          }
+        }
+        if (cur) lines.push(cur);
+
+        const lh = fontSize * 1.15;
+        const totalH = lines.length * lh;
+        const startBottomY = 512 - marginBottom - totalH + fontSize;
+
+        for (let i = 0; i < lines.length; i++) {
+          const ly = startBottomY + (i * lh);
+          if (strokeWidth > 0) ctx.strokeText(lines[i], drawX, ly);
+          ctx.fillText(lines[i], drawX, ly);
+        }
+      }
+
+      ctx.restore();
+    }
+
+    function getBratConfigObject() {
+      return {
+        maker: "brat",
+        fontFamily: elBratFontFamily.value,
+        fontWeight: elBratFontWeight.value,
+        autoScale: elBratAutoScale.checked,
+        allowHyphen: elBratHyphenate.checked,
+        enableMaxChars: elBratEnableMaxChars.checked,
+        maxCharsPerLine: parseInt(elBratMaxChars.value, 10),
+        minFontSize: parseInt(elBratMinFont.value, 10),
+        maxFontSize: parseInt(elBratMaxFont.value, 10),
+        manualFontSize: parseInt(elBratFontSize.value, 10),
+        lineHeightMultiplier: parseFloat(elBratLineHeight.value),
+        letterSpacing: parseFloat(elBratLetterSpacing.value),
+        wordSpacing: parseFloat(elBratWordSpacing.value),
+        paddingX: parseInt(elBratPaddingX.value, 10),
+        offsetY: parseInt(elBratOffsetY.value, 10),
+        align: bratAlign,
+        vAlign: bratVAlign,
+        bgColor: elBratBgColor.value,
+        textColor: elBratTextColor.value,
+        blurRadius: parseFloat(elBratBlur.value)
+      };
+    }
+
+    function getSmemeConfigObject() {
+      return {
+        maker: "smeme",
+        fontFamily: elSmemeFontFamily.value,
+        autoFont: elSmemeAutoFont.checked,
+        fontSize: parseInt(elSmemeFontSize.value, 10),
+        strokeWidth: parseInt(elSmemeStrokeWidth.value, 10),
+        letterSpacing: parseFloat(elSmemeLetterSpacing.value),
+        wordSpacing: parseFloat(elSmemeWordSpacing.value),
+        align: smemeAlign,
+        textColor: elSmemeTextColor.value,
+        strokeColor: elSmemeStrokeColor.value,
+        marginTop: parseInt(elSmemeMarginTop.value, 10),
+        marginBottom: parseInt(elSmemeMarginBottom.value, 10)
+      };
+    }
+
+    function updateJsonOutput() {
+      const obj = currentTab === 'brat' ? getBratConfigObject() : getSmemeConfigObject();
+      document.getElementById('jsonOutput').textContent = JSON.stringify(obj, null, 2);
+      updateLiveApiUrl();
+    }
+
+    function updateLiveApiUrl() {
+      const urlTextEl = document.getElementById('liveApiUrlText');
+      const openBtnEl = document.getElementById('btnOpenApiUrl');
+      const host = window.location.origin;
+      const key = localStorage.getItem('flora_api_key') || '';
+
+      let fullUrl = '';
+      if (currentTab === 'brat') {
+        const textVal = encodeURIComponent(elBratText.value || 'brat');
+        const typeVal = previewMediaMode === 'video' ? 'video' : 'image';
+        fullUrl = `${host}/api/v1/maker/brat?text=${textVal}&type=${typeVal}&format=raw`;
+      } else {
+        const topVal = encodeURIComponent(elSmemeTopText.value || '');
+        const btmVal = encodeURIComponent(elSmemeBottomText.value || '');
+        const sampleUrl = encodeURIComponent(`${host}/logo.png`);
+        fullUrl = `${host}/api/v1/maker/smeme?imageUrl=${sampleUrl}&top=${topVal}&bottom=${btmVal}&format=raw`;
+      }
+      // URL bersih tanpa API key (aman disalin/dibagikan). Buka via fetch ber-header -> blob.
+      urlTextEl.textContent = fullUrl;
+      openBtnEl.href = fullUrl;
+      openBtnEl.onclick = async (e) => {
+        e.preventDefault();
+        if (!key) { showToast('Login dulu di dashboard untuk mengisi API key.', 'error'); return; }
+        try {
+          const res = await fetch(fullUrl, { headers: { 'X-API-Key': key } });
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          const blob = await res.blob();
+          window.open(URL.createObjectURL(blob), '_blank');
+        } catch (err) {
+          showToast('Gagal membuka URL API: ' + err.message, 'error');
+        }
+      };
+    }
+
+    function copyApiUrl() {
+      const url = document.getElementById('liveApiUrlText').textContent;
+      navigator.clipboard.writeText(url).then(() => {
+        showToast('URL API berhasil disalin ke clipboard!', 'success');
+      });
+    }
+
+    function render() {
+      if (currentTab === 'brat') {
+        renderBrat();
+      } else {
+        renderSmeme();
+      }
+      updateJsonOutput();
+    }
+
+    function downloadCanvasImage() {
+      const link = document.createElement('a');
+      link.download = `${currentTab}-${Date.now()}.png`;
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+      showToast('Gambar PNG berhasil diunduh!', 'success');
+    }
+
+    function copyJsonToClipboard() {
+      const json = document.getElementById('jsonOutput').textContent;
+      navigator.clipboard.writeText(json).then(() => {
+        const copyBtnText = document.getElementById('copyBtnText');
+        copyBtnText.textContent = 'Tersalin!';
+        showToast('Konfigurasi JSON berhasil disalin!', 'success');
+        setTimeout(() => copyBtnText.textContent = 'Salin JSON', 2000);
+      });
+    }
+
+    function downloadJsonFile() {
+      const json = document.getElementById('jsonOutput').textContent;
+      const blob = new Blob([json], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `${currentTab}-config.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Berkas JSON berhasil diunduh!', 'success');
+    }
+
+    async function saveCurrentConfigToServer() {
+      if (currentTab === 'brat') {
+        await saveBratConfigToServer();
+      } else {
+        await saveSmemeConfigToServer();
+      }
+    }
+
+    async function saveBratConfigToServer() {
+      const config = getBratConfigObject();
+      const apiKey = localStorage.getItem('flora_api_key') || '';
+      const saveBtnText = document.getElementById('saveBtnText');
+      saveBtnText.textContent = 'Menyimpan...';
+
+      try {
+        const res = await fetch('/api/v1/maker/brat/config', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            ...(apiKey ? { 'X-API-Key': apiKey } : {})
+          },
+          body: JSON.stringify({ config })
+        });
+        const data = await res.json();
+        if (res.ok && data.success) {
+          saveBtnText.textContent = 'Tersimpan!';
+          showToast('Konfigurasi Brat berhasil disimpan ke server!', 'success');
+          setTimeout(() => saveBtnText.textContent = 'Simpan ke Server', 2500);
+        } else {
+          saveBtnText.textContent = 'Gagal!';
+          showToast(data.error || 'Gagal menyimpan konfigurasi', 'error');
+          setTimeout(() => saveBtnText.textContent = 'Simpan ke Server', 2500);
+        }
+      } catch (err) {
+        saveBtnText.textContent = 'Error!';
+        showToast('Koneksi gagal: ' + err.message, 'error');
+        setTimeout(() => saveBtnText.textContent = 'Simpan ke Server', 2500);
+      }
+    }
+
+    async function saveSmemeConfigToServer() {
+      const config = getSmemeConfigObject();
+      const apiKey = localStorage.getItem('flora_api_key') || '';
+      const saveBtnText = document.getElementById('saveBtnText');
+      saveBtnText.textContent = 'Menyimpan...';
+
+      try {
+        const res = await fetch('/api/v1/maker/smeme/config', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            ...(apiKey ? { 'X-API-Key': apiKey } : {})
+          },
+          body: JSON.stringify({ config })
+        });
+        const data = await res.json();
+        if (res.ok && data.success) {
+          saveBtnText.textContent = 'Tersimpan!';
+          showToast('Konfigurasi Smeme berhasil disimpan ke server!', 'success');
+          setTimeout(() => saveBtnText.textContent = 'Simpan ke Server', 2500);
+        } else {
+          saveBtnText.textContent = 'Gagal!';
+          showToast(data.error || 'Gagal menyimpan konfigurasi', 'error');
+          setTimeout(() => saveBtnText.textContent = 'Simpan ke Server', 2500);
+        }
+      } catch (err) {
+        saveBtnText.textContent = 'Error!';
+        showToast('Koneksi gagal: ' + err.message, 'error');
+        setTimeout(() => saveBtnText.textContent = 'Simpan ke Server', 2500);
+      }
+    }
+
+    async function loadBratConfigFromServer() {
+      try {
+        const res = await fetch('/api/v1/maker/brat/config');
+        if (res.ok) {
+          const data = await res.json();
+          if (data && data.config) {
+            const c = data.config;
+            const fontFamily = c.fontFamily || c.typography?.fontFamily;
+            if (fontFamily) elBratFontFamily.value = fontFamily;
+
+            const fontWeight = c.fontWeight || c.typography?.fontWeight;
+            if (fontWeight) elBratFontWeight.value = fontWeight;
+
+            const autoScale = typeof c.autoScale === 'boolean' ? c.autoScale : c.typography?.autoScale;
+            if (typeof autoScale === 'boolean') {
+              elBratAutoScale.checked = autoScale;
+              if (autoScale) manualFontSizeWrapper.classList.add('hidden');
+              else manualFontSizeWrapper.classList.remove('hidden');
+            }
+
+            const allowHyphen = typeof c.allowHyphen === 'boolean' ? c.allowHyphen : c.typography?.hyphenateLongWords;
+            if (typeof allowHyphen === 'boolean') elBratHyphenate.checked = allowHyphen;
+
+            const maxChars = c.maxCharsPerLine || c.layout?.maxCharsPerLine;
+            if (maxChars) {
+              elBratMaxChars.value = maxChars;
+              elBratMaxCharsVal.textContent = maxChars + ' Karakter';
+            }
+
+            const minFont = c.minFontSize || c.typography?.minFontSize;
+            if (minFont) {
+              elBratMinFont.value = minFont;
+              elBratMinFontVal.textContent = minFont + 'px';
+            }
+
+            const maxFont = c.maxFontSize || c.typography?.maxFontSize;
+            if (maxFont) {
+              elBratMaxFont.value = maxFont;
+              elBratMaxFontVal.textContent = maxFont + 'px';
+            }
+
+            const manualFs = c.manualFontSize || c.baseFontSize || c.typography?.baseFontSize;
+            if (manualFs) {
+              elBratFontSize.value = manualFs;
+              elBratManualFontSizeVal.textContent = manualFs + 'px';
+            }
+
+            const lh = c.lineHeightMultiplier || c.lineHeight || c.typography?.lineHeight;
+            if (lh) {
+              elBratLineHeight.value = lh;
+              elBratLineHeightVal.textContent = parseFloat(lh).toFixed(2) + 'x';
+            }
+
+            const ls = c.letterSpacing !== undefined ? c.letterSpacing : c.typography?.letterSpacing;
+            if (ls !== undefined) {
+              const val = parseFloat(ls) || 0;
+              elBratLetterSpacing.value = val;
+              elBratLetterSpacingVal.textContent = val.toFixed(1) + 'px';
+            }
+
+            const ws = c.wordSpacing !== undefined ? c.wordSpacing : c.typography?.wordSpacing;
+            if (ws !== undefined) {
+              const val = parseFloat(ws) || 0;
+              elBratWordSpacing.value = val;
+              elBratWordSpacingVal.textContent = val + 'px';
+            }
+
+            const px = c.paddingX || c.layout?.paddingX;
+            if (px) {
+              elBratPaddingX.value = px;
+              elBratPaddingXVal.textContent = px + 'px';
+            }
+
+            const oy = c.offsetY !== undefined ? c.offsetY : c.layout?.offsetY;
+            if (oy !== undefined) {
+              elBratOffsetY.value = oy;
+              elBratOffsetYVal.textContent = oy + 'px';
+            }
+
+            const align = c.align || c.textAlign || c.layout?.textAlign;
+            if (align) setBratAlign(align);
+
+            const valign = c.vAlign || c.verticalAlign || c.layout?.verticalAlign;
+            if (valign) setBratVAlign(valign);
+
+            const bg = c.bgColor || c.backgroundColor || c.canvas?.backgroundColor;
+            if (bg) {
+              elBratBgColor.value = bg;
+              elBratBgColorHex.value = bg.toUpperCase();
+            }
+
+            const tc = c.textColor || c.aesthetic?.textColor;
+            if (tc) {
+              elBratTextColor.value = tc;
+              elBratTextColorHex.value = tc.toUpperCase();
+            }
+
+            const blur = c.blurRadius !== undefined ? c.blurRadius : (c.blur !== undefined ? c.blur : c.aesthetic?.blur);
+            if (blur !== undefined && blur !== null) {
+              elBratBlur.value = blur;
+              elBratBlurVal.textContent = parseFloat(blur).toFixed(1) + 'px';
+            }
+
+            render();
+          }
+        }
+      } catch (_) {}
+    }
+
+    async function loadSmemeConfigFromServer() {
+      try {
+        const res = await fetch('/api/v1/maker/smeme/config');
+        if (res.ok) {
+          const data = await res.json();
+          if (data && data.config) {
+            const c = data.config;
+            const fontFamily = c.fontFamily || c.typography?.fontFamily;
+            if (fontFamily) elSmemeFontFamily.value = fontFamily;
+
+            const autoFont = typeof c.autoFont === 'boolean' ? c.autoFont : c.typography?.autoScale;
+            if (typeof autoFont === 'boolean') elSmemeAutoFont.checked = autoFont;
+
+            const fs = c.fontSize || c.typography?.fontSize;
+            if (fs) {
+              elSmemeFontSize.value = fs;
+              elSmemeFontSizeVal.textContent = fs + 'px';
+            }
+
+            const sw = c.strokeWidth !== undefined ? c.strokeWidth : c.styling?.strokeWidth;
+            if (sw !== undefined) {
+              elSmemeStrokeWidth.value = sw;
+              elSmemeStrokeWidthVal.textContent = sw + 'px';
+            }
+
+            const ls = c.letterSpacing !== undefined ? c.letterSpacing : c.typography?.letterSpacing;
+            if (ls !== undefined) {
+              const val = parseFloat(ls) || 0;
+              elSmemeLetterSpacing.value = val;
+              elSmemeLetterSpacingVal.textContent = val.toFixed(1) + 'px';
+            }
+
+            const ws = c.wordSpacing !== undefined ? c.wordSpacing : c.typography?.wordSpacing;
+            if (ws !== undefined) {
+              const val = parseFloat(ws) || 0;
+              elSmemeWordSpacing.value = val;
+              elSmemeWordSpacingVal.textContent = val + 'px';
+            }
+
+            const align = c.align || c.textAlign || c.layout?.textAlign;
+            if (align) setSmemeAlign(align);
+
+            const tc = c.textColor || c.styling?.textColor;
+            if (tc) {
+              elSmemeTextColor.value = tc;
+              elSmemeTextColorHex.value = tc.toUpperCase();
+            }
+
+            const sc = c.strokeColor || c.styling?.strokeColor;
+            if (sc) {
+              elSmemeStrokeColor.value = sc;
+              elSmemeStrokeColorHex.value = sc.toUpperCase();
+            }
+
+            const mt = c.marginTop !== undefined ? c.marginTop : c.layout?.marginTop;
+            if (mt !== undefined) {
+              elSmemeMarginTop.value = mt;
+              elSmemeMarginTopVal.textContent = mt + 'px';
+            }
+
+            const mb = c.marginBottom !== undefined ? c.marginBottom : c.layout?.marginBottom;
+            if (mb !== undefined) {
+              elSmemeMarginBottom.value = mb;
+              elSmemeMarginBottomVal.textContent = mb + 'px';
+            }
+
+            render();
+          }
+        }
+      } catch (_) {}
+    }
+    }
+
+    function showToast(msg, type = 'info') {
+      let toastBox = document.getElementById('studioToast');
+      if (!toastBox) {
+        toastBox = document.createElement('div');
+        toastBox.id = 'studioToast';
+        document.body.appendChild(toastBox);
+      }
+      const item = document.createElement('div');
+      item.className = `toast-pill ${type === 'success' ? 'success' : 'error'}`;
+      item.innerHTML = `<i class="fa-solid ${type === 'success' ? 'fa-circle-check' : 'fa-circle-exclamation'}"></i> <span>${msg}</span>`;
+      toastBox.appendChild(item);
+      setTimeout(() => {
+        item.style.opacity = '0';
+        item.style.transform = 'translateY(10px)';
+        setTimeout(() => item.remove(), 250);
+      }, 3500);
+    }
+
+    function loadSampleMeme(idx) {
+      sampleMemeImage = new Image();
+      sampleMemeImage.crossOrigin = 'anonymous';
+      if (idx === 1) {
+        sampleMemeImage.src = 'https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?w=600&auto=format&fit=crop&q=80';
+      } else {
+        sampleMemeImage = null;
+      }
+      sampleMemeImage.onload = () => render();
+      render();
+    }
+
+    // Event Listeners for Brat Controls
+    elBratText.addEventListener('input', render);
+    elBratFontFamily.addEventListener('change', render);
+    elBratFontWeight.addEventListener('change', render);
+    elBratHyphenate.addEventListener('change', render);
+
+    elBratMaxChars.addEventListener('input', (e) => {
+      elBratMaxCharsVal.textContent = e.target.value + ' Karakter';
+      render();
+    });
+    elBratEnableMaxChars.addEventListener('change', render);
+
+    elBratAutoScale.addEventListener('change', (e) => {
+      if (e.target.checked) {
+        manualFontSizeWrapper.classList.add('hidden');
+      } else {
+        manualFontSizeWrapper.classList.remove('hidden');
+      }
+      render();
+    });
+
+    elBratMinFont.addEventListener('input', (e) => {
+      elBratMinFontVal.textContent = e.target.value + 'px';
+      if (parseInt(elBratMinFont.value, 10) > parseInt(elBratMaxFont.value, 10)) {
+        elBratMaxFont.value = elBratMinFont.value;
+        elBratMaxFontVal.textContent = elBratMinFont.value + 'px';
+      }
+      render();
+    });
+
+    elBratMaxFont.addEventListener('input', (e) => {
+      elBratMaxFontVal.textContent = e.target.value + 'px';
+      if (parseInt(elBratMaxFont.value, 10) < parseInt(elBratMinFont.value, 10)) {
+        elBratMinFont.value = elBratMaxFont.value;
+        elBratMinFontVal.textContent = elBratMaxFont.value + 'px';
+      }
+      render();
+    });
+
+    elBratFontSize.addEventListener('input', (e) => {
+      elBratManualFontSizeVal.textContent = e.target.value + 'px';
+      render();
+    });
+    elBratLineHeight.addEventListener('input', (e) => {
+      elBratLineHeightVal.textContent = parseFloat(e.target.value).toFixed(2) + 'x';
+      render();
+    });
+    elBratLetterSpacing.addEventListener('input', (e) => {
+      elBratLetterSpacingVal.textContent = parseFloat(e.target.value).toFixed(1) + 'px';
+      render();
+    });
+    elBratWordSpacing.addEventListener('input', (e) => {
+      elBratWordSpacingVal.textContent = e.target.value + 'px';
+      render();
+    });
+    elBratPaddingX.addEventListener('input', (e) => {
+      elBratPaddingXVal.textContent = e.target.value + 'px';
+      render();
+    });
+    elBratOffsetY.addEventListener('input', (e) => {
+      elBratOffsetYVal.textContent = e.target.value + 'px';
+      render();
+    });
+    elBratBlur.addEventListener('input', (e) => {
+      elBratBlurVal.textContent = parseFloat(e.target.value).toFixed(1) + 'px';
+      render();
+    });
+
+    elBratBgColor.addEventListener('input', (e) => {
+      elBratBgColorHex.value = e.target.value.toUpperCase();
+      render();
+    });
+    elBratBgColorHex.addEventListener('input', (e) => {
+      if (/^#[0-9A-Fa-f]{6}$/.test(e.target.value)) {
+        elBratBgColor.value = e.target.value;
+        render();
+      }
+    });
+
+    elBratTextColor.addEventListener('input', (e) => {
+      elBratTextColorHex.value = e.target.value.toUpperCase();
+      render();
+    });
+    elBratTextColorHex.addEventListener('input', (e) => {
+      if (/^#[0-9A-Fa-f]{6}$/.test(e.target.value)) {
+        elBratTextColor.value = e.target.value;
+        render();
+      }
+    });
+
+    // Event Listeners for Smeme Controls
+    elSmemeTopText.addEventListener('input', render);
+    elSmemeBottomText.addEventListener('input', render);
+    elSmemeFontFamily.addEventListener('change', render);
+    elSmemeAutoFont.addEventListener('change', render);
+
+    elSmemeFontSize.addEventListener('input', (e) => {
+      elSmemeFontSizeVal.textContent = e.target.value + 'px';
+      elSmemeAutoFont.checked = false;
+      render();
+    });
+    elSmemeStrokeWidth.addEventListener('input', (e) => {
+      elSmemeStrokeWidthVal.textContent = e.target.value + 'px';
+      render();
+    });
+    elSmemeLetterSpacing.addEventListener('input', (e) => {
+      elSmemeLetterSpacingVal.textContent = parseFloat(e.target.value).toFixed(1) + 'px';
+      render();
+    });
+    elSmemeWordSpacing.addEventListener('input', (e) => {
+      elSmemeWordSpacingVal.textContent = e.target.value + 'px';
+      render();
+    });
+    elSmemeMarginTop.addEventListener('input', (e) => {
+      elSmemeMarginTopVal.textContent = e.target.value + 'px';
+      render();
+    });
+    elSmemeMarginBottom.addEventListener('input', (e) => {
+      elSmemeMarginBottomVal.textContent = e.target.value + 'px';
+      render();
+    });
+
+    elSmemeTextColor.addEventListener('input', (e) => {
+      elSmemeTextColorHex.value = e.target.value.toUpperCase();
+      render();
+    });
+    elSmemeStrokeColor.addEventListener('input', (e) => {
+      elSmemeStrokeColorHex.value = e.target.value.toUpperCase();
+      render();
+    });
+
+    elSmemeImageUpload.addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = (event) => {
+          sampleMemeImage = new Image();
+          sampleMemeImage.onload = () => render();
+          sampleMemeImage.src = event.target.result;
+        };
+        reader.readAsDataURL(file);
+      }
+    });
+
+    // Initial Start & Font Readiness
+    render();
+    loadBratConfigFromServer();
+    loadSmemeConfigFromServer();
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(() => render());
+    }
+  </script>
+</body>
+</html>

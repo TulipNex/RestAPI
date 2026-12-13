@@ -1,0 +1,25 @@
+{
+  "canvas": {
+    "width": 512,
+    "height": 512
+  },
+  "typography": {
+    "fontFamily": "Impact",
+    "fontWeight": "900",
+    "fontSize": 64,
+    "autoScale": false,
+    "letterSpacing": "0px",
+    "wordSpacing": "0px",
+    "textTransform": "uppercase"
+  },
+  "styling": {
+    "textColor": "#ffffff",
+    "strokeColor": "#000000",
+    "strokeWidth": 6
+  },
+  "layout": {
+    "textAlign": "center",
+    "marginTop": 20,
+    "marginBottom": 20
+  }
+}

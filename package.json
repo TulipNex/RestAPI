@@ -1,0 +1,39 @@
+{
+  "name": "flora-gateway-api",
+  "version": "1.0.0",
+  "description": "Centralized REST API offloader service for wabot-go and AI agents on XMPanels",
+  "main": "src/server.js",
+  "type": "module",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "test": "node --test"
+  },
+  "keywords": [
+    "fastify",
+    "scraper",
+    "readability",
+    "api-gateway"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@fastify/cors": "^10.0.2",
+    "@fastify/rate-limit": "^10.2.2",
+    "@mozilla/readability": "^0.5.0",
+    "@napi-rs/canvas": "^1.2.0",
+    "abogus": "^2.1.1",
+    "cheerio": "^1.0.0",
+    "dotenv": "^16.4.7",
+    "fastify": "^5.2.1",
+    "linkedom": "^0.18.9",
+    "pino": "^9.6.0",
+    "pino-pretty": "^13.0.0",
+    "playwright-core": "^1.65.1",
+    "tiktok-signature": "^4.3.6",
+    "turndown": "^7.2.0"
+  },
+  "devDependencies": {
+    "ssh2-sftp-client": "^12.1.1"
+  }
+}

@@ -1,0 +1,3713 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="color-scheme" content="dark light">
+  <title>Flora Gateway API — High-Performance Developer Console</title>
+
+  <!-- Favicon & Touch Icons -->
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <link rel="shortcut icon" type="image/x-icon" href="/favicon.ico">
+  <link rel="icon" type="image/png" sizes="256x256" href="/logo.png">
+  <link rel="apple-touch-icon" sizes="256x256" href="/logo.png">
+
+  <!-- Open Graph / WhatsApp / Facebook Meta Tags -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://florago.dnsp.my.id/">
+  <meta property="og:title" content="Flora Gateway API — High-Performance REST API">
+  <meta property="og:description" content="Centralized REST API & Service Offloader for WhatsApp Bot & AI Agents. Downloader, Search, Reader, and System Tools.">
+  <meta property="og:image" content="https://florago.dnsp.my.id/thumbnail.png">
+  <meta property="og:image:secure_url" content="https://florago.dnsp.my.id/thumbnail.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="256">
+  <meta property="og:image:height" content="256">
+  <meta property="og:site_name" content="Flora Gateway API">
+  <link rel="image_src" href="https://florago.dnsp.my.id/thumbnail.png">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Flora Gateway API — High-Performance REST API">
+  <meta name="twitter:description" content="Centralized REST API & Service Offloader for WhatsApp Bot & AI Agents. Downloader, Search, Reader, and System Tools.">
+  <meta name="twitter:image" content="https://florago.dnsp.my.id/thumbnail.png">
+  <script>
+    (function() {
+      try {
+        const saved = localStorage.getItem('flora_theme');
+        const theme = saved || (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    :root {
+      color-scheme: dark light;
+      --bg: #0a0a0c;
+      --bg-pattern-dot: rgba(255, 255, 255, 0.05);
+      --bg-pattern-grid: rgba(255, 85, 0, 0.03);
+      --card-bg: #111115;
+      --card-alt: #18181e;
+      --border: #272730;
+      --border-bright: #3f3f4e;
+      --orange: #ff5500;
+      --orange-hover: #ff6e26;
+      --orange-glow: rgba(255, 85, 0, 0.25);
+      --white: #ffffff;
+      --white-muted: #d4d4d8;
+      --gray-muted: #828292;
+      --code-bg: #0d0d10;
+      --table-head-bg: #141418;
+      --shadow-box: rgba(0, 0, 0, 0.8);
+      --font-display: 'Space Grotesk', system-ui, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    [data-theme="light"] {
+      color-scheme: light;
+      --bg: #f6f7fa;
+      --bg-pattern-dot: rgba(0, 0, 0, 0.06);
+      --bg-pattern-grid: rgba(255, 85, 0, 0.04);
+      --card-bg: #ffffff;
+      --card-alt: #f1f3f9;
+      --border: #e2e8f0;
+      --border-bright: #cbd5e1;
+      --orange: #ff5500;
+      --orange-hover: #e04b00;
+      --orange-glow: rgba(255, 85, 0, 0.12);
+      --white: #0f172a;        /* dark primary text */
+      --white-muted: #334155;  /* dark secondary text */
+      --gray-muted: #64748b;   /* dark muted text */
+      --code-bg: #f8fafc;
+      --table-head-bg: #f1f5f9;
+      --shadow-box: rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg);
+      background-image: 
+        radial-gradient(circle at 1px 1px, var(--bg-pattern-dot) 1px, transparent 0),
+        linear-gradient(to right, var(--bg-pattern-grid) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--bg-pattern-grid) 1px, transparent 1px);
+      background-size: 24px 24px, 48px 48px, 48px 48px;
+      color: var(--white);
+      font-family: var(--font-display);
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.5;
+      overflow-wrap: break-word;
+      transition: background-color 0.2s, color 0.2s;
+    }
+
+    /* Modern responsive typography & text balance */
+    h1, h2, h3, .endpoint-title {
+      text-wrap: balance;
+    }
+    p, .api-desc, .modal-desc {
+      text-wrap: pretty;
+    }
+    :where(a, code, .endpoint-url-link, .endpoint-path) {
+      overflow-wrap: anywhere;
+    }
+    img, video {
+      max-inline-size: 100%;
+      block-size: auto;
+    }
+
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 2.5rem 1.25rem max(5rem, env(safe-area-inset-bottom, 0px));
+      padding-left: max(1.25rem, env(safe-area-inset-left, 0px));
+      padding-right: max(1.25rem, env(safe-area-inset-right, 0px));
+      width: 100%;
+    }
+
+    /* Top Geometric Bar */
+    .geo-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.25rem 1.5rem;
+      background: var(--card-bg);
+      border: 2px solid var(--border);
+      border-bottom: 4px solid var(--orange);
+      border-radius: 8px;
+      margin-bottom: 2.5rem;
+      box-shadow: 6px 6px 0px var(--shadow-box);
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .brand-box {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .brand-icon {
+      width: 44px;
+      height: 44px;
+      background: var(--orange);
+      color: #000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      font-weight: 900;
+      border: 2px solid var(--white);
+      box-shadow: 3px 3px 0px var(--white);
+      border-radius: 4px;
+      transform: rotate(-3deg);
+    }
+
+    .brand-text h1 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .brand-text h1 span {
+      color: var(--orange);
+    }
+
+    .brand-text p {
+      font-size: 0.78rem;
+      color: var(--gray-muted);
+      font-family: var(--font-mono);
+      letter-spacing: 0.02em;
+      font-weight: 600;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .header-btn {
+      background: var(--card-alt);
+      border: 1px solid var(--border-bright);
+      color: var(--white);
+      padding: 0.45rem 0.85rem;
+      border-radius: 5px;
+      font-family: var(--font-display);
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      transition: all 0.15s;
+    }
+
+    .header-btn:hover {
+      border-color: var(--orange);
+      color: var(--orange);
+      transform: translateY(-1px);
+    }
+
+    .theme-toggle-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 5px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--card-alt);
+      border: 1px solid var(--border-bright);
+      color: var(--white);
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .theme-toggle-btn:hover {
+      border-color: var(--orange);
+      color: var(--orange);
+      transform: scale(1.05);
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.45rem 1rem;
+      background: var(--code-bg);
+      border: 2px solid var(--border);
+      border-radius: 4px;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--white);
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      background-color: var(--orange);
+      box-shadow: 0 0 10px var(--orange);
+      border-radius: 50%;
+    }
+
+    /* Retro Stat Grid */
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .stat-card {
+      background: var(--card-bg);
+      border: 2px solid var(--border);
+      border-radius: 6px;
+      padding: 1rem 1.25rem;
+      box-shadow: 4px 4px 0px var(--shadow-box);
+      position: relative;
+      overflow: hidden;
+      transition: background 0.2s, border-color 0.2s;
+    }
+
+    .stat-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 4px;
+      height: 100%;
+      background: var(--orange);
+    }
+
+    .stat-card.success-card::before { background: #34d399; }
+    .stat-card.failed-card::before { background: var(--orange); }
+    .stat-card.total-card::before { background: var(--white); }
+
+    .stat-label {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      color: var(--gray-muted);
+      letter-spacing: 0.05em;
+      margin-bottom: 0.35rem;
+    }
+
+    .stat-val {
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    /* API Key & Vault Box */
+    .key-box {
+      background: var(--card-bg);
+      border: 2px solid var(--border);
+      border-left: 5px solid var(--orange);
+      border-radius: 8px;
+      padding: 1.25rem 1.5rem;
+      margin-bottom: 2.5rem;
+      box-shadow: 4px 4px 0px var(--shadow-box);
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      transition: background 0.2s, border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .key-box-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .key-box-title {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--white);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .key-box-title i {
+      color: var(--orange);
+      font-size: 1.05rem;
+    }
+
+    .auth-badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.3rem 0.75rem;
+      border-radius: 4px;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      text-transform: uppercase;
+      font-family: var(--font-mono);
+      letter-spacing: 0.04em;
+      transition: all 0.2s;
+    }
+
+    .auth-badge.locked {
+      background: rgba(239, 68, 68, 0.12);
+      color: #ef4444;
+      border: 1px solid rgba(239, 68, 68, 0.3);
+    }
+
+    .auth-badge.unlocked {
+      background: rgba(52, 211, 153, 0.15);
+      color: #34d399;
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      box-shadow: 0 0 10px rgba(52, 211, 153, 0.15);
+    }
+
+    .key-input-row {
+      display: flex;
+      gap: 0.75rem;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .key-input-wrap {
+      flex: 1;
+      min-width: 260px;
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .key-prefix-icon {
+      position: absolute;
+      left: 1rem;
+      color: var(--gray-muted);
+      font-size: 0.95rem;
+      pointer-events: none;
+    }
+
+    .key-input-wrap input {
+      width: 100%;
+      background: var(--code-bg);
+      border: 2px solid var(--border);
+      border-radius: 5px;
+      color: var(--orange);
+      font-family: var(--font-mono);
+      font-size: 0.92rem;
+      font-weight: 600;
+      padding: 0.75rem 4.5rem 0.75rem 2.5rem;
+      outline: none;
+      transition: all 0.15s;
+    }
+
+    .key-input-wrap input:focus {
+      border-color: var(--orange);
+      box-shadow: 0 0 0 3px var(--orange-glow);
+    }
+
+    .key-input-wrap input::placeholder {
+      color: var(--gray-muted);
+      opacity: 0.8;
+      font-weight: 400;
+    }
+
+    .key-input-actions {
+      position: absolute;
+      right: 0.5rem;
+      display: flex;
+      gap: 0.35rem;
+      align-items: center;
+    }
+
+    .key-action-icon {
+      background: var(--card-alt);
+      border: 1px solid var(--border);
+      color: var(--gray-muted);
+      cursor: pointer;
+      width: 28px;
+      height: 28px;
+      border-radius: 4px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      transition: all 0.15s;
+    }
+
+    .key-action-icon:hover {
+      color: var(--white);
+      border-color: var(--border-bright);
+      background: var(--card-bg);
+    }
+
+    .btn-auth-action {
+      padding: 0.75rem 1.4rem;
+      border-radius: 5px;
+      font-family: var(--font-display);
+      font-size: 0.85rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      transition: all 0.15s;
+      white-space: nowrap;
+    }
+
+    .btn-auth-login {
+      background: var(--orange);
+      color: #000;
+      border: 2px solid var(--white);
+      box-shadow: 2px 2px 0px var(--white);
+    }
+
+    .btn-auth-login:hover {
+      background: var(--orange-hover);
+      transform: translate(-1px, -1px);
+      box-shadow: 3px 3px 0px var(--white);
+    }
+
+    .btn-auth-logout {
+      background: var(--card-alt);
+      color: var(--white);
+      border: 2px solid var(--border-bright);
+    }
+
+    .btn-auth-logout:hover {
+      border-color: #ef4444;
+      color: #ef4444;
+      background: rgba(239, 68, 68, 0.1);
+    }
+
+    .key-tip {
+      font-size: 0.76rem;
+      color: var(--gray-muted);
+      font-family: var(--font-mono);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      line-height: 1.4;
+    }
+
+    /* Auth Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.75);
+      backdrop-filter: blur(5px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      padding: 1.25rem;
+      animation: fadeIn 0.18s ease-out;
+    }
+
+    .modal-box {
+      background: var(--card-bg);
+      border: 2px solid var(--border-bright);
+      border-top: 4px solid var(--orange);
+      border-radius: 8px;
+      width: 100%;
+      max-width: 480px;
+      box-shadow: 8px 8px 0px var(--shadow-box);
+      animation: slideUp 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+      overflow: hidden;
+    }
+
+    .modal-header {
+      padding: 1.25rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .modal-header h3 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      text-transform: uppercase;
+      letter-spacing: -0.01em;
+      color: var(--white);
+    }
+
+    .modal-close {
+      background: transparent;
+      border: none;
+      color: var(--gray-muted);
+      font-size: 1.4rem;
+      cursor: pointer;
+      line-height: 1;
+      padding: 0.25rem;
+      transition: color 0.15s;
+    }
+
+    .modal-close:hover {
+      color: var(--orange);
+    }
+
+    .modal-body {
+      padding: 1.5rem;
+    }
+
+    .modal-desc {
+      font-size: 0.85rem;
+      color: var(--white-muted);
+      margin-bottom: 1.25rem;
+      line-height: 1.6;
+    }
+
+    .modal-input-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .modal-input-group label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--gray-muted);
+      font-family: var(--font-mono);
+      letter-spacing: 0.05em;
+    }
+
+    .modal-input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .modal-prefix-icon {
+      position: absolute;
+      left: 1rem;
+      color: var(--gray-muted);
+      font-size: 0.95rem;
+      pointer-events: none;
+    }
+
+    .modal-input-wrap input {
+      width: 100%;
+      background: var(--code-bg);
+      border: 2px solid var(--border);
+      border-radius: 5px;
+      padding: 0.75rem 2.8rem 0.75rem 2.5rem;
+      color: var(--white);
+      font-family: var(--font-mono);
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    .modal-input-wrap input:focus {
+      border-color: var(--orange);
+      box-shadow: 0 0 0 3px var(--orange-glow);
+    }
+
+    .modal-input-wrap .eye-btn {
+      position: absolute;
+      right: 0.75rem;
+      background: transparent;
+      border: none;
+      color: var(--gray-muted);
+      cursor: pointer;
+      font-size: 1rem;
+      padding: 0.25rem;
+      transition: color 0.15s;
+    }
+
+    .modal-input-wrap .eye-btn:hover {
+      color: var(--white);
+    }
+
+    .modal-error {
+      margin-top: 0.85rem;
+      padding: 0.65rem 0.85rem;
+      background: rgba(239, 68, 68, 0.12);
+      border: 1px solid rgba(239, 68, 68, 0.3);
+      border-radius: 5px;
+      color: #ef4444;
+      font-size: 0.8rem;
+      font-family: var(--font-mono);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .modal-footer {
+      padding: 1rem 1.5rem;
+      background: var(--card-alt);
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: flex-end;
+      gap: 0.75rem;
+    }
+
+    .btn-modal-cancel {
+      background: transparent;
+      border: 1px solid var(--border-bright);
+      color: var(--white-muted);
+      padding: 0.65rem 1.2rem;
+      border-radius: 5px;
+      font-family: var(--font-display);
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .btn-modal-cancel:hover {
+      color: var(--white);
+      border-color: var(--white);
+    }
+
+    .btn-modal-submit {
+      background: var(--orange);
+      color: #000;
+      border: 2px solid var(--white);
+      padding: 0.65rem 1.4rem;
+      border-radius: 5px;
+      font-family: var(--font-display);
+      font-size: 0.85rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      box-shadow: 2px 2px 0px var(--white);
+      transition: all 0.15s;
+    }
+
+    .btn-modal-submit:hover {
+      background: var(--orange-hover);
+      transform: translate(-1px, -1px);
+      box-shadow: 3px 3px 0px var(--white);
+    }
+
+    /* Toast Notification */
+    .toast-container {
+      position: fixed;
+      top: 1.5rem;
+      right: 1.5rem;
+      z-index: 10000;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      pointer-events: none;
+    }
+
+    .toast-msg {
+      background: var(--card-bg);
+      border: 2px solid var(--border-bright);
+      border-left: 4px solid var(--orange);
+      color: var(--white);
+      padding: 0.75rem 1.25rem;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      font-family: var(--font-display);
+      font-weight: 600;
+      box-shadow: 4px 4px 0px var(--shadow-box);
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      animation: toastSlideIn 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+      pointer-events: auto;
+    }
+
+    .toast-msg.success { border-left-color: #34d399; }
+    .toast-msg.error { border-left-color: #ef4444; }
+
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes slideUp { from { transform: translateY(16px) scale(0.98); opacity: 0; } to { transform: translateY(0) scale(1); opacity: 1; } }
+    @keyframes toastSlideIn { from { transform: translateX(100%); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+
+    /* Section Heading */
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.25rem;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .section-head h2 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .section-head h2 i {
+      color: var(--orange);
+    }
+
+    /* Filter & Search Bar */
+    .search-filter-bar {
+      display: flex;
+      gap: 0.75rem;
+      margin-bottom: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .search-input-wrap {
+      flex: 1;
+      min-width: 240px;
+      position: relative;
+    }
+
+    .search-input-wrap i {
+      position: absolute;
+      left: 1rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--gray-muted);
+      font-size: 0.9rem;
+    }
+
+    .search-input-wrap input {
+      width: 100%;
+      padding: 0.8rem 1rem 0.8rem 2.5rem;
+      background: var(--card-bg);
+      border: 2px solid var(--border);
+      border-radius: 6px;
+      color: var(--white);
+      font-family: var(--font-display);
+      font-size: 0.9rem;
+      outline: none;
+    }
+
+    .search-input-wrap input:focus {
+      border-color: var(--orange);
+    }
+
+    .category-pills {
+      display: flex;
+      gap: 0.5rem;
+      overflow-x: auto;
+      padding-bottom: 0.25rem;
+    }
+
+    .pill-btn {
+      background: var(--card-bg);
+      border: 2px solid var(--border);
+      color: var(--white-muted);
+      padding: 0.6rem 1.1rem;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s;
+    }
+
+    .pill-btn:hover {
+      border-color: var(--white);
+      color: var(--white);
+    }
+
+    .pill-btn.active {
+      background: var(--orange);
+      border-color: var(--white);
+      color: #000;
+      font-weight: 700;
+      box-shadow: 3px 3px 0px var(--white);
+    }
+
+    /* Endpoint Cards List */
+    .api-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .api-card {
+      background: var(--card-bg);
+      border: 2px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 4px 4px 0px rgba(0, 0, 0, 0.7);
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    .api-card:hover {
+      border-color: var(--border-bright);
+    }
+
+    .api-card.open {
+      border-color: var(--orange);
+      box-shadow: 6px 6px 0px var(--orange);
+    }
+
+    .api-card-header {
+      padding: 1.1rem 1.25rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      user-select: none;
+      background: var(--card-bg);
+      transition: background 0.15s;
+    }
+
+    .api-card-header:hover {
+      background: var(--card-alt);
+    }
+
+    .endpoint-summary {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      flex-wrap: wrap;
+    }
+
+    .method-badge {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 0.25rem 0.6rem;
+      border-radius: 4px;
+      border: 1px solid transparent;
+      text-transform: uppercase;
+    }
+
+    .method-get {
+      background: rgba(255, 85, 0, 0.15);
+      color: var(--orange);
+      border-color: var(--orange);
+    }
+
+    .method-post {
+      background: rgba(255, 255, 255, 0.15);
+      color: var(--white);
+      border-color: var(--white);
+    }
+
+    .endpoint-title {
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: -0.01em;
+    }
+
+    .endpoint-path {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--gray-muted);
+    }
+
+    .toggle-icon {
+      color: var(--gray-muted);
+      transition: transform 0.2s;
+    }
+
+    .api-card.open .toggle-icon {
+      transform: rotate(180deg);
+      color: var(--orange);
+    }
+
+    /* Card Body */
+    .api-card-body {
+      padding: 1.25rem;
+      border-top: 1px solid var(--border);
+      background: #0d0d10;
+      display: none;
+    }
+
+    .api-card.open .api-card-body {
+      display: block;
+    }
+
+    .api-desc {
+      font-size: 0.85rem;
+      color: var(--white-muted);
+      margin-bottom: 1.25rem;
+      line-height: 1.6;
+    }
+
+    .param-box {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 1rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .param-box-title {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--orange);
+      letter-spacing: 0.05em;
+      margin-bottom: 0.85rem;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .input-field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .input-field-group:last-child {
+      margin-bottom: 0;
+    }
+
+    .input-field-group label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--gray-muted);
+      font-family: var(--font-mono);
+    }
+
+    .input-field-group input,
+    .input-field-group select {
+      background: #000;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 0.65rem 0.85rem;
+      color: var(--white);
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+
+    .input-field-group input::placeholder {
+      color: #656574;
+      font-family: var(--font-mono);
+      opacity: 0.85;
+    }
+
+    .input-field-group input:focus,
+    .input-field-group select:focus {
+      border-color: var(--orange);
+    }
+
+    .action-row {
+      display: flex;
+      gap: 0.75rem;
+      align-items: center;
+    }
+
+    .btn-run {
+      background: var(--orange);
+      border: 2px solid var(--white);
+      color: #000;
+      padding: 0.65rem 1.4rem;
+      font-family: var(--font-display);
+      font-size: 0.85rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      border-radius: 4px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      box-shadow: 3px 3px 0px var(--white);
+      transition: all 0.1s;
+    }
+
+    .btn-run:hover {
+      background: var(--orange-hover);
+      transform: translate(-1px, -1px);
+      box-shadow: 4px 4px 0px var(--white);
+    }
+
+    .btn-run:active {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0px var(--white);
+    }
+
+    .btn-studio-link {
+      background: var(--card-alt);
+      border: 2px solid #a3e635;
+      color: #a3e635;
+      padding: 0.65rem 1.1rem;
+      font-family: var(--font-display);
+      font-size: 0.82rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      border-radius: 4px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      text-decoration: none;
+      box-shadow: 2px 2px 0px #a3e635;
+      transition: all 0.1s;
+      white-space: nowrap;
+    }
+
+    .btn-studio-link:hover {
+      background: #a3e635;
+      color: #000;
+      transform: translate(-1px, -1px);
+      box-shadow: 3px 3px 0px var(--white);
+    }
+
+    /* Request URL Display Box */
+    .endpoint-url-box {
+      background: var(--code-bg);
+      border-bottom: 2px solid var(--border);
+      font-family: var(--font-mono);
+    }
+
+    .endpoint-url-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.45rem 0.85rem;
+      background: #181820;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--white-muted);
+    }
+
+    [data-theme="light"] .endpoint-url-header {
+      background: #eaecef;
+    }
+
+    .endpoint-url-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .btn-copy-url,
+    .btn-open-url {
+      background: var(--card-bg);
+      border: 1px solid var(--border-bright);
+      color: var(--white);
+      padding: 0.22rem 0.55rem;
+      border-radius: 3px;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      text-decoration: none;
+      transition: all 0.15s;
+    }
+
+    .btn-copy-url:hover,
+    .btn-open-url:hover {
+      background: var(--orange);
+      color: #000;
+      border-color: var(--white);
+    }
+
+    .btn-copy-url.copied {
+      background: #34d399;
+      color: #000;
+      border-color: #34d399;
+    }
+
+    .endpoint-url-bar {
+      display: flex;
+      align-items: center;
+      padding: 0.65rem 0.85rem;
+      gap: 0.65rem;
+      background: #09090c;
+      overflow-x: auto;
+    }
+
+    [data-theme="light"] .endpoint-url-bar {
+      background: #f6f7fa;
+    }
+
+    .url-method-tag {
+      background: rgba(255, 85, 0, 0.15);
+      color: var(--orange);
+      border: 1px solid var(--orange);
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 0.15rem 0.45rem;
+      border-radius: 3px;
+      flex-shrink: 0;
+    }
+
+    .endpoint-url-link {
+      color: #38bdf8;
+      text-decoration: none;
+      font-size: 0.78rem;
+      word-break: break-all;
+      transition: color 0.15s;
+    }
+
+    .endpoint-url-link:hover {
+      color: var(--orange);
+      text-decoration: underline;
+    }
+
+    /* Response View Box */
+    .response-view {
+      margin-top: 1.25rem;
+      background: #000;
+      border: 2px solid var(--border);
+      border-radius: 6px;
+      overflow: hidden;
+    }
+
+    .response-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.5rem 0.85rem;
+      background: #141418;
+      border-bottom: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+    }
+
+    .response-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .btn-copy-json {
+      background: var(--card-bg);
+      border: 1px solid var(--border-bright);
+      color: var(--white);
+      padding: 0.25rem 0.6rem;
+      border-radius: 3px;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      transition: all 0.15s;
+    }
+
+    .btn-copy-json:hover {
+      background: var(--orange);
+      color: #000;
+      border-color: var(--white);
+    }
+
+    .btn-copy-json.copied {
+      background: #34d399;
+      color: #000;
+      border-color: #34d399;
+    }
+
+    .status-tag {
+      font-weight: 700;
+      padding: 0.15rem 0.45rem;
+      border-radius: 3px;
+    }
+
+    .status-tag.ok {
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--white);
+      border: 1px solid var(--white);
+    }
+
+    .status-tag.err {
+      background: rgba(255, 85, 0, 0.2);
+      color: var(--orange);
+      border: 1px solid var(--orange);
+    }
+
+    .response-content {
+      padding: 1rem;
+      max-height: 340px;
+      overflow-y: auto;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--white-muted);
+      white-space: pre-wrap;
+      word-break: break-all;
+    }
+
+    /* History Table */
+    .history-section {
+      margin-top: 3.5rem;
+    }
+
+    .history-card {
+      background: var(--card-bg);
+      border: 2px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 4px 4px 0px rgba(0, 0, 0, 0.7);
+    }
+
+    .history-table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .history-table {
+      width: 100%;
+      table-layout: fixed;
+      border-collapse: collapse;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      text-align: left;
+      min-width: 580px;
+    }
+
+    .history-table th,
+    .history-table td {
+      padding: 0.75rem 0.85rem;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .history-table th {
+      background: #141418;
+      font-weight: 700;
+      color: var(--gray-muted);
+      border-bottom: 2px solid var(--border);
+      text-transform: uppercase;
+      font-size: 0.72rem;
+      letter-spacing: 0.05em;
+    }
+
+    .history-table td.empty-state {
+      white-space: normal;
+      text-overflow: clip;
+    }
+
+    .history-table tr:hover td {
+      background: var(--card-alt);
+    }
+
+    .history-col-time { width: 85px; }
+    .history-col-method { width: 75px; text-align: center; }
+    .history-col-path { width: auto; }
+    .history-col-status { width: 75px; text-align: center; }
+    .history-col-duration { width: 110px; text-align: right; }
+    .history-col-ip { width: 125px; }
+    .history-col-detail { width: 82px; text-align: center; }
+
+    .btn-detail {
+      background: rgba(255, 85, 0, 0.12);
+      border: 1px solid var(--orange);
+      color: var(--orange);
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 0.25rem 0.5rem;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .btn-detail:hover:not(:disabled) {
+      background: var(--orange);
+      color: #101014;
+    }
+
+    .btn-detail:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .modal-box.modal-wide {
+      max-width: 920px;
+    }
+
+    .modal-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem 0.8rem;
+      margin-bottom: 0.9rem;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--white-muted);
+      word-break: break-all;
+    }
+
+    .json-viewer {
+      margin: 0;
+      max-height: 60vh;
+      overflow: auto;
+      background: #0b0b0e;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 1rem;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      line-height: 1.55;
+      color: #d7d7e0;
+      white-space: pre;
+      tab-size: 2;
+      text-align: left;
+    }
+
+    .detail-notice {
+      margin-top: 0.9rem;
+      padding: 0.7rem 0.9rem;
+      border: 1px dashed var(--border-bright);
+      border-radius: 6px;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--white-muted);
+    }
+
+    .status-code-pill {
+      font-weight: 800;
+      padding: 0.2rem 0.5rem;
+      border-radius: 3px;
+      font-size: 0.75rem;
+    }
+
+    .status-code-pill.s2xx {
+      background: rgba(52, 211, 153, 0.15);
+      color: #34d399;
+      border: 1px solid #34d399;
+    }
+
+    .status-code-pill.s4xx {
+      background: rgba(255, 85, 0, 0.15);
+      color: var(--orange);
+      border: 1px solid var(--orange);
+    }
+
+    .status-code-pill.s5xx {
+      background: rgba(239, 68, 68, 0.2);
+      color: #ef4444;
+      border: 1px solid #ef4444;
+    }
+
+    footer {
+      margin-top: auto;
+      text-align: center;
+      padding: 2.5rem 1.25rem;
+      border-top: 2px dashed var(--border);
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--gray-muted);
+    }
+
+    footer a {
+      color: var(--orange);
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    /* ==========================================================================
+       RESPONSIVE DESIGN ADAPTATIONS (Desktop, Tablet, Smartphone)
+       ========================================================================== */
+
+    /* Touch screen accommodations */
+    @media (pointer: coarse) {
+      .pill-btn,
+      .btn-run,
+      .btn-auth-action,
+      .theme-toggle-btn,
+      .header-btn,
+      .btn-modal-submit,
+      .btn-modal-cancel {
+        min-height: 44px;
+      }
+
+      /* Prevent auto-zooming on iOS Safari */
+      .input-field-group input,
+      .input-field-group select,
+      .search-input-wrap input,
+      .modal-input-wrap input {
+        font-size: 16px !important;
+      }
+    }
+
+    /* Tablet breakpoint (max-width: 1024px) */
+    @media (max-width: 1024px) {
+      .container {
+        padding: 1.5rem 1.25rem 3rem 1.25rem;
+      }
+
+      .stats-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 0.85rem;
+      }
+
+      .hero-section {
+        margin-bottom: 2rem;
+      }
+
+      .category-pills {
+        -webkit-overflow-scrolling: touch;
+      }
+    }
+
+    /* Small Tablet & Mobile (max-width: 768px) */
+    @media (max-width: 768px) {
+      .container {
+        padding: 1.1rem 0.85rem 2.5rem 0.85rem;
+      }
+
+      .geo-header {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 1rem;
+      }
+
+      .header-actions {
+        align-self: flex-end;
+      }
+
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.75rem;
+      }
+
+      .key-box {
+        padding: 1.15rem 1rem;
+      }
+
+      .key-box-top {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.5rem;
+      }
+
+      .key-input-row {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .key-input-wrap {
+        width: 100%;
+        min-width: 0;
+      }
+
+      .btn-auth-action {
+        width: 100%;
+        justify-content: center;
+      }
+
+      .search-filter-bar {
+        flex-direction: column;
+        gap: 0.75rem;
+      }
+
+      .search-input-wrap {
+        width: 100%;
+        min-width: 0;
+      }
+
+      .category-pills {
+        width: 100%;
+        overflow-x: auto;
+        padding-bottom: 0.4rem;
+        -webkit-overflow-scrolling: touch;
+      }
+
+      .endpoint-summary {
+        gap: 0.5rem;
+        align-items: flex-start;
+      }
+
+      .endpoint-title {
+        font-size: 0.92rem;
+      }
+
+      .endpoint-path {
+        font-size: 0.75rem;
+        word-break: break-all;
+      }
+
+      .action-row {
+        width: 100%;
+        flex-direction: column;
+        gap: 0.6rem;
+      }
+
+      .btn-run,
+      .btn-studio-link {
+        width: 100%;
+        justify-content: center;
+        padding: 0.8rem 1rem;
+      }
+
+      .endpoint-url-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.45rem;
+      }
+
+      .endpoint-url-actions {
+        width: 100%;
+        justify-content: flex-end;
+      }
+
+      .response-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.65rem;
+      }
+
+      .response-actions {
+        width: 100%;
+        justify-content: flex-start;
+        flex-wrap: wrap;
+      }
+
+      .history-col-ip {
+        display: none;
+      }
+
+      .history-col-duration {
+        width: 85px;
+      }
+
+      .history-col-time {
+        width: 75px;
+      }
+
+      .history-col-method {
+        width: 65px;
+      }
+    }
+
+    /* Smartphone Compact (max-width: 480px) */
+    @media (max-width: 480px) {
+      .container {
+        padding: 0.85rem 0.65rem 2rem 0.65rem;
+      }
+
+      .brand-box {
+        gap: 0.6rem;
+      }
+
+      .brand-icon {
+        width: 36px;
+        height: 36px;
+      }
+
+      .brand-text h1 {
+        font-size: 1.22rem;
+      }
+
+      .brand-text p {
+        font-size: 0.62rem;
+        letter-spacing: 0.04em;
+      }
+
+      .theme-toggle-btn {
+        width: 38px;
+        height: 38px;
+      }
+
+      .header-btn {
+        padding: 0.55rem 0.85rem;
+        font-size: 0.78rem;
+      }
+
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.5rem;
+      }
+
+      .stat-card {
+        padding: 0.75rem 0.65rem;
+      }
+
+      .stat-val {
+        font-size: 1.25rem;
+      }
+
+      .stat-label {
+        font-size: 0.62rem;
+      }
+
+      .key-box {
+        padding: 0.95rem 0.75rem;
+        gap: 0.85rem;
+      }
+
+      .key-input-wrap input {
+        font-size: 0.82rem;
+        padding: 0.65rem 3.8rem 0.65rem 2.2rem;
+      }
+
+      .key-prefix-icon {
+        left: 0.75rem;
+      }
+
+      .pill-btn {
+        font-size: 0.75rem;
+        padding: 0.5rem 0.8rem;
+      }
+
+      .api-card-header {
+        padding: 0.85rem 0.85rem;
+      }
+
+      .api-card-body {
+        padding: 1rem 0.85rem;
+      }
+
+      .param-box {
+        padding: 0.85rem 0.75rem;
+      }
+
+      .modal-backdrop {
+        padding: 0.75rem;
+      }
+
+      .modal-box {
+        width: 100%;
+        max-width: 100%;
+      }
+
+      .modal-header {
+        padding: 1rem;
+      }
+
+      .modal-body {
+        padding: 1.15rem 1rem;
+      }
+
+      .modal-footer {
+        padding: 0.85rem 1rem;
+        flex-direction: column-reverse;
+        gap: 0.5rem;
+      }
+
+      .btn-modal-cancel,
+      .btn-modal-submit {
+        width: 100%;
+        justify-content: center;
+      }
+
+      footer {
+        padding: 2rem 1rem;
+        font-size: 0.75rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <header class="geo-header">
+      <div class="brand-box">
+        <div class="brand-icon">
+          <img src="/logo.png" alt="Flora Logo" style="width: 26px; height: 26px; object-fit: contain;">
+        </div>
+        <div class="brand-text">
+          <h1>Flora <span>Gateway</span> API</h1>
+          <p>HIGH-PERFORMANCE REST API GATEWAY &bull; DEVELOPER CONSOLE</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <a href="/maker-studio" class="header-btn" title="Buka Flora Maker Studio (Brat & Smeme Canvas Pro)" style="text-decoration: none; border-color: #a3e635; color: #a3e635;">
+          <i class="fa-solid fa-wand-magic-sparkles"></i>
+          <span>Maker Studio</span>
+        </a>
+        <button id="themeToggleBtn" class="theme-toggle-btn" onclick="toggleTheme()" title="Ganti Mode Gelap / Terang">
+          <i id="themeIcon" class="fa-solid fa-moon"></i>
+        </button>
+        <button id="headerAuthBtn" class="header-btn" onclick="openAuthModal()" title="Autentikasi Admin">
+          <i id="headerAuthIcon" class="fa-solid fa-lock"></i>
+          <span id="headerAuthText">Login</span>
+        </button>
+        <div class="status-badge">
+          <div class="status-dot"></div>
+          <span id="txtState">SYSTEM READY</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="stat-grid">
+      <div class="stat-card total-card">
+        <div class="stat-label">// TOTAL REQUESTS</div>
+        <div class="stat-val" id="statTotal">0</div>
+      </div>
+      <div class="stat-card success-card">
+        <div class="stat-label">// SUCCESS (2XX)</div>
+        <div class="stat-val" id="statSuccess" style="color:#34d399;">0</div>
+      </div>
+      <div class="stat-card failed-card">
+        <div class="stat-label">// FAILED (4XX/5XX)</div>
+        <div class="stat-val" id="statFailed" style="color:var(--orange);">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">// SUCCESS RATE</div>
+        <div class="stat-val" id="statRate">100%</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">// RAM ALLOCATION</div>
+        <div class="stat-val" id="statRam">-- MB</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">// CONTAINER UPTIME</div>
+        <div class="stat-val" id="statUptime">--</div>
+      </div>
+    </div>
+
+    <div class="key-box">
+      <div class="key-box-top">
+        <div class="key-box-title">
+          <i class="fa-solid fa-shield-halved"></i>
+          <span>Developer Authentication</span>
+        </div>
+        <span id="authBadge" class="auth-badge locked">
+          <i class="fa-solid fa-lock"></i> Guest Mode (Read Only)
+        </span>
+      </div>
+      <div class="key-input-row">
+        <div class="key-input-wrap">
+          <i class="fa-solid fa-key key-prefix-icon"></i>
+          <input type="password" id="apiKeyInput" placeholder="Masukkan Kata Rahasia Admin untuk membuka konsol..." onkeydown="if(event.key==='Enter') quickAuthSubmit()">
+          <div class="key-input-actions">
+            <button type="button" class="key-action-icon" onclick="openCustomKeyModal()" id="btnEditKey" title="Custom / Ganti API Key" style="display:none;">
+              <i class="fa-solid fa-pen-to-square"></i>
+            </button>
+            <button type="button" class="key-action-icon" onclick="toggleKeyVisibility()" id="btnEyeToggle" title="Lihat/Sembunyikan Key" style="display:none;">
+              <i id="eyeIcon" class="fa-solid fa-eye"></i>
+            </button>
+            <button type="button" class="key-action-icon" onclick="copyApiKey()" id="btnCopyKey" title="Salin API Key" style="display:none;">
+              <i id="copyKeyIcon" class="fa-solid fa-copy"></i>
+            </button>
+          </div>
+        </div>
+        <button id="authActionBtn" class="btn-auth-action btn-auth-login" onclick="quickAuthSubmit()">
+          <i class="fa-solid fa-unlock"></i> Unlock Console
+        </button>
+      </div>
+      <div class="key-tip">
+        <i class="fa-solid fa-circle-info" style="color:var(--orange);"></i>
+        <span id="authStatusText">Console dalam mode baca. Masukkan Kata Rahasia Admin untuk mengaktifkan pengujian interaktif &amp; eksekusi live endpoint.</span>
+      </div>
+    </div>
+
+    <div class="section-head">
+      <h2><i class="fa-solid fa-terminal"></i> Endpoints Explorer</h2>
+      <div class="category-pills">
+        <button class="pill-btn active" onclick="filterCategory('all', this)">All (20)</button>
+        <button class="pill-btn" onclick="filterCategory('downloader', this)">Downloader (9)</button>
+        <button class="pill-btn" onclick="filterCategory('maker', this)">Maker &amp; Canvas (2)</button>
+        <button class="pill-btn" onclick="filterCategory('tools', this)">Music &amp; Tools (3)</button>
+        <button class="pill-btn" onclick="filterCategory('info', this)">Info Publik (4)</button>
+        <button class="pill-btn" onclick="filterCategory('search', this)">Search &amp; Read (2)</button>
+      </div>
+    </div>
+
+    <div class="search-filter-bar">
+      <div class="search-input-wrap">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="text" id="filterInput" onkeyup="filterEndpoints()" placeholder="Cari endpoint (contoh: tiktok, spotify, klasemen, jadwal, hasil, sembako)...">
+      </div>
+    </div>
+
+    <div class="api-list" id="endpointContainer">
+
+      <!-- Universal Medsos Downloader -->
+      <div class="api-card" data-cat="downloader" data-title="Universal Medsos Downloader" data-path="/api/v1/download">
+        <div class="api-card-header" onclick="toggleCard(this)">
+          <div class="endpoint-summary">
+            <span class="method-badge method-get">GET</span>
+            <span class="method-badge method-post">POST</span>
+            <span class="endpoint-title">Universal Medsos Downloader</span>
+            <span class="endpoint-path">/api/v1/download</span>
+          </div>
+          <i class="fa-solid fa-chevron-down toggle-icon"></i>
+        </div>
+        <div class="api-card-body">
+          <p class="api-desc">Otomatis mengenali link YouTube, Spotify, Shutterstock, TikTok, Instagram, Facebook, Twitter/X, Pinterest, Threads, atau BK Video Embed dan mengekstrak direct URL kualitas tinggi.</p>
+          <div class="param-box">
+            <div class="param-box-title"><i class="fa-solid fa-sliders"></i> Parameters</div>
+            <div class="input-field-group">
+              <label>URL Media (Required)</label>
+              <input type="url" id="param-dl-url" placeholder="https://www.youtube.com/watch?v=dQw4w9WgXcQ">
+            </div>
+          </div>
+          <div class="action-row">
+            <button class="btn-run" onclick="executeApi(this, '/api/v1/download', 'GET', {'url':'param-dl-url'})">
+              <i class="fa-solid fa-play"></i> EXECUTE REQUEST
+            </button>
+          </div>
+          <div class="response-view" style="display:none;">
+            <div class="response-bar">
+              <span>OUTPUT RESPONSE</span>
+              <div class="response-actions">
+                <button class="btn-copy-json" onclick="copyJsonOutput(this)"><i class="fa-regular fa-copy"></i> COPY JSON</button>
+                <span class="status-tag ok">200 OK</span>
+              </div>
+            </div>
+            <pre class="response-content"></pre>
+          </div>
+        </div>
+      </div>
+
+      <!-- TikTok Video & Slideshow -->
+      <div class="api-card" data-cat="downloader" data-title="TikTok Video & Slideshow" data-path="/api/v1/download/tiktok">
+        <div class="api-card-header" onclick="toggleCard(this)">
+          <div class="endpoint-summary">
+            <span class="method-badge method-get">GET</span>
+            <span class="method-badge method-post">POST</span>
+            <span class="endpoint-title">TikTok Video & Slideshow</span>
+            <span class="endpoint-path">/api/v1/download/tiktok</span>
+          </div>
+          <i class="fa-solid fa-chevron-down toggle-icon"></i>
+        </div>
+        <div class="api-card-body">
+          <p class="api-desc">Unduh video TikTok tanpa watermark HD atau seluruh foto slide album musik via TikWM & FAA waterfall.</p>
+          <div class="param-box">
+            <div class="param-box-title"><i class="fa-solid fa-sliders"></i> Parameters</div>
+            <div class="input-field-group">
+              <label>URL Video / Photo Slide (Required)</label>
+              <input type="url" id="param-tt-url" placeholder="https://www.tiktok.com/@user/video/7200000000000000000">
+            </div>
+          </div>
+          <div class="action-row">
+            <button class="btn-run" onclick="executeApi(this, '/api/v1/download/tiktok', 'GET', {'url':'param-tt-url'})">
+              <i class="fa-solid fa-play"></i> EXECUTE REQUEST
+            </button>
+          </div>
+          <div class="response-view" style="display:none;">
+            <div class="response-bar">
+              <span>OUTPUT RESPONSE</span>
+              <div class="response-actions">
+                <button class="btn-copy-json" onclick="copyJsonOutput(this)"><i class="fa-regular fa-copy"></i> COPY JSON</button>
+                <span class="status-tag ok">200 OK</span>
+              </div>
+            </div>
+            <pre class="response-content"></pre>
+          </div>
+        </div>
+      </div>
+
+      <!-- TikTok Viewer (tik.ninja) -->
+      <div class="api-card" data-cat="downloader" data-title="TikTok Viewer (Profil & Konten)" data-path="/api/v1/tiktok-viewer">
+        <div class="api-card-header" onclick="toggleCard(this)">
+          <div class="endpoint-summary">
+            <span class="method-badge method-get">GET</span>
+            <span class="method-badge method-post">POST</span>
+            <span class="endpoint-title">TikTok Viewer (Profil & Konten)</span>
+            <span class="endpoint-path">/api/v1/tiktok-viewer</span>
+          </div>
+          <i class="fa-solid fa-chevron-down toggle-icon"></i>
+        </div>
+        <div class="api-card-body">
+          <p class="api-desc">Lihat profil TikTok publik tanpa login via tik.ninja: statistik akun, video/photo posts, stories, dan reposts lengkap dengan token unduhan.</p>
+          <div class="param-box">
+            <div class="param-box-title"><i class="fa-solid fa-sliders"></i> Parameters</div>
+            <div class="input-field-group">
+              <label>Username / URL / Post ID (Required)</label>
+              <input type="text" id="param-tikview-q" placeholder="@tiktok atau https://www.tiktok.com/@tiktok">
+            </div>
+            <div class="input-field-group">
+              <label>Tipe Konten (profile, stories, reposts)</label>
+              <input type="text" id="param-tikview-type" placeholder="profile">
+            </div>
+            <div class="input-field-group">
+              <label>Jumlah Post (1-30)</label>
+              <input type="number" id="param-tikview-count" placeholder="12">
+            </div>
+          </div>
+          <div class="action-row">
+            <button class="btn-run" onclick="executeApi(this, '/api/v1/tiktok-viewer', 'GET', {'q':'param-tikview-q','type':'param-tikview-type','count':'param-tikview-count'})">
+              <i class="fa-solid fa-play"></i> EXECUTE REQUEST
+            </button>
+          </div>
+          <div class="response-view" style="display:none;">
+            <div class="response-bar">
+              <span>OUTPUT RESPONSE</span>
+              <div class="response-actions">
+                <button class="btn-copy-json" onclick="copyJsonOutput(this)"><i class="fa-regular fa-copy"></i> COPY JSON</button>
+                <span class="status-tag ok">200 OK</span>
+              </div>
+            </div>
+            <pre class="response-content"></pre>
+          </div>
+        </div>
+      </div>
+
+      <!-- Instagram Post, Reel & Story -->
+      <div class="api-card" data-cat="downloader" data-title="Instagram Post, Reel & Story" data-path="/api/v1/download/instagram">
+        <div class="api-card-header" onclick="toggleCard(this)">
+          <div class="endpoint-summary">
+            <span class="method-badge method-get">GET</span>
+            <span class="method-badge method-post">POST</span>
+            <span class="endpoint-title">Instagram Post, Reel & Story</span>
+            <span class="endpoint-path">/api/v1/download/instagram</span>
+          </div>
+          <i class="fa-solid fa-chevron-down toggle-icon"></i>
+        </div>
+        <div class="api-card-body">
+          <p class="api-desc">Ekstraksi video Reel, Post carousel gambar, atau IGTV Instagram kualitas asli tanpa login.</p>
+          <div class="param-box">
+            <div class="param-box-title"><i class="fa-solid fa-sliders"></i> Parameters</div>
+            <div class="input-field-group">
+              <label>URL Reel / Post (Required)</label>
+              <input type="url" id="param-ig-url" placeholder="https://www.instagram.com/reel/C3abc123xyz">
+            </div>
+          </div>
+          <div class="action-row">
+            <button class="btn-run" onclick="executeApi(this, '/api/v1/download/instagram', 'GET', {'url':'param-ig-url'})">
+              <i class="fa-solid fa-play"></i> EXECUTE REQUEST
+            </button>
+          </div>
+          <div class="response-view" style="display:none;">
+            <div class="response-bar">
+              <span>OUTPUT RESPONSE</span>
+              <div class="response-actions">
+                <button class="btn-copy-json" onclick="copyJsonOutput(this)"><i class="fa-regular fa-copy"></i> COPY JSON</button>
+                <span class="status-tag ok">200 OK</span>
+              </div>
+            </div>
+            <pre class="response-content"></pre>
+          </div>
+        </div>
+      </div>
+
+      <!-- Facebook Video SD & HD -->
+      <div class="api-card" data-cat="downloader" data-title="Facebook Video SD & HD" data-path="/api/v1/download/facebook">
+        <div class="api-card-header" onclick="toggleCard(this)">
+          <div class="endpoint-summary">
+            <span class="method-badge method-get">GET</span>
+            <span class="method-badge method-post">POST</span>
+            <span class="endpoint-title">Facebook Video SD & HD</span>
+            <span class="endpoint-path">/api/v1/download/facebook</span>
+          </div>
+          <i class="fa-solid fa-chevron-down toggle-icon"></i>
+        </div>
+        <div class="api-card-body">
+          <p class="api-desc">Unduh video Facebook publik atau video FB Watch dalam kualitas SD dan HD direct MP4.</p>
+          <div class="param-box">
+            <div class="param-box-title"><i class="fa-solid fa-sliders"></i> Parameters</div>
+            <div class="input-field-group">
+              <label>URL Video Facebook (Required)</label>
+              <input type="url" id="param-fb-url" placeholder="https://www.facebook.com/watch/?v=123456789">
+            </div>
+          </div>
+          <div class="action-row">
+            <button class="btn-run" onclick="executeApi(this, '/api/v1/download/facebook', 'GET', {'url':'param-fb-url'})">
+              <i class="fa-solid fa-play"></i> EXECUTE REQUEST
+            </button>
+          </div>
+          <div class="response-view" style="display:none;">
+            <div class="response-bar">
+              <span>OUTPUT RESPONSE</span>
+              <div class="response-actions">
+                <button class="btn-copy-json" onclick="copyJsonOutput(this)"><i class="fa-regular fa-copy"></i> COPY JSON</button>
+                <span class="status-tag ok">200 OK</span>
+              </div>
+            </div>
+            <pre class="response-content"></pre>
+          </div>
+        </div>
+      </div>
+
+      <!-- Twitter / X Video & GIF -->
+      <div class="api-card" data-cat="downloader" data-title="Twitter / X Video & GIF" data-path="/api/v1/download/twitter">
+        <div class="api-card-header" onclick="toggleCard(this)">
+          <div class="endpoint-summary">
+            <span class="method-badge method-get">GET</span>
+            <span class="method-badge method-post">POST</span>
+            <span class="endpoint-title">Twitter / X Video & GIF</span>
+            <span class="endpoint-path">/api/v1/download/twitter</span>
+          </div>
+          <i class="fa-solid fa-chevron-down toggle-icon"></i>
+        </div>
+        <div class="api-card-body">
+          <p class="api-desc">Ekstrak video atau animasi GIF dari tweet Twitter / X dalam berbagai varian resolusi MP4.</p>
+          <div class="param-box">
+            <div class="param-box-title"><i class="fa-solid fa-sliders"></i> Parameters</div>
+            <div class="input-field-group">
+              <label>URL Tweet (Required)</label>
+              <input type="url" id="param-tw-url" placeholder="https://x.com/user/status/1750000000000000000">
+            </div>
+          </div>
+          <div class="action-row">
+            <button class="btn-run" onclick="executeApi(this, '/api/v1/download/twitter', 'GET', {'url':'param-tw-url'})">
+              <i class="fa-solid fa-play"></i> EXECUTE REQUEST
+            </button>
+          </div>
+          <div class="response-view" style="display:none;">
+            <div class="response-bar">
+              <span>OUTPUT RESPONSE</span>
+              <div class="response-actions">
+                <button class="btn-copy-json" onclick="copyJsonOutput(this)"><i class="fa-regular fa-copy"></i> COPY JSON</button>
+                <span class="status-tag ok">200 OK</span>
+              </div>
+            </div>
+            <pre class="response-content"></pre>
+          </div>
+        </div>
+      </div>
+
+      <!-- YouTube Video & Audio -->
+      <div class="api-card" data-cat="downloader" data-title="YouTube Video & Audio" data-path="/api/v1/download/youtube">
+        <div class="api-card-header" onclick="toggleCard(this)">
+          <div class="endpoint-summary">
+            <span class="method-badge method-get">GET</span>
+            <span class="method-badge method-post">POST</span>
+            <span class="endpoint-title">YouTube Video & Audio</span>
+            <span class="endpoint-path">/api/v1/download/youtube</span>
+          </div>
+          <i class="fa-solid fa-chevron-down toggle-icon"></i>
+        </div>
+        <div class="api-card-body">
+          <p class="api-desc">Ekstraksi video MP4 (hingga 1080p) dan audio MP3 YouTube via SaveTube AES-128 CDN & YTUltra Fallback.</p>
+          <div class="param-box">
+            <div class="param-box-title"><i class="fa-solid fa-sliders"></i> Parameters</div>
+            <div class="input-field-group">
+              <label>URL Video / Shorts (Required)</label>
+              <input type="url" id="param-yt-url" placeholder="https://www.youtube.com/watch?v=dQw4w9WgXcQ">
+            </div>
+          </div>
+          <div class="action-row">
+            <button class="btn-run" onclick="executeApi(this, '/api/v1/download/youtube', 'GET', {'url':'param-yt-url'})">
+              <i class="fa-solid fa-play"></i> EXECUTE REQUEST
+            </button>
+          </div>
+          <div class="response-view" style="display:none;">
+            <div class="response-bar">
+              <span>OUTPUT RESPONSE</span>
+              <div class="response-actions">
+                <button class="btn-copy-json" onclick="copyJsonOutput(this)"><i class="fa-regular fa-copy"></i> COPY JSON</button>
+                <span class="status-tag ok">200 OK</span>
+              </div>
+            </div>
+            <pre class="response-content"></pre>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pinterest Pin & Reel -->
+      <div class="api-card" data-cat="downloader" data-title="Pinterest Pin & Reel" data-path="/api/v1/download/pinterest">
+        <div class="api-card-header" onclick="toggleCard(this)">
+          <div class="endpoint-summary">
+            <span class="method-badge method-get">GET</span>
+            <span class="method-badge method-post">POST</span>
+            <span class="endpoint-title">Pinterest Pin & Reel</span>
+            <span class="endpoint-path">/api/v1/download/pinterest</span>
+          </div>
+          <i class="fa-solid fa-chevron-down toggle-icon"></i>
+        </div>
+        <div class="api-card-body">
+          <p class="api-desc">Ambil link video MP4 atau gambar resolusi original dari pin Pinterest atau tautan pin.it.</p>
+          <div class="param-box">
+            <div class="param-box-title"><i class="fa-solid fa-sliders"></i> Parameters</div>
+            <div class="input-field-group">
+              <label>URL Pin Pinterest (Required)</label>
+              <input type="url" id="param-pin-url" placeholder="https://www.pinterest.com/pin/123456789012345678/">
+            </div>
+          </div>
+          <div class="action-row">
+            <button class="btn-run" onclick="executeApi(this, '/api/v1/download/pinterest', 'GET', {'url':'param-pin-url'})">
+              <i class="fa-solid fa-play"></i> EXECUTE REQUEST
+            </button>
+          </div>
+          <div class="response-view" style="display:none;">
+            <div class="response-bar">
+              <span>OUTPUT RESPONSE</span>
+              <div class="response-actions">
+                <button class="btn-copy-json" onclick="copyJsonOutput(this)"><i class="fa-regular fa-copy"></i> COPY JSON</button>
+                <span class="status-tag ok">200 OK</span>
+              </div>
+            </div>
+            <pre class="response-content"></pre>
+          </div>
+        </div>
+      </div>
+
+      <!-- Threads Post -->
+      <div class="api-card" data-cat="downloader" data-title="Threads Post" data-path="/api/v1/download/threads">
+        <div class="api-card-header" onclick="toggleCard(this)">
+          <div class="endpoint-summary">
+            <span class="method-badge method-get">GET</span>
+            <span class="method-badge method-post">POST</span>
+            <span class="endpoint-title">Threads Post</span>
+            <span class="endpoint-path">/api/v1/download/threads</span>
+          </div>
+          <i class="fa-solid fa-chevron-down toggle-icon"></i>
+        </div>
+        <div class="api-card-body">
+          <p class="api-desc">Ambil media (foto/video) dari post Threads via SSR halaman, termasuk carousel.</p>
+          <div class="param-box">
+            <div class="param-box-title"><i class="fa-solid fa-sliders"></i> Parameters</div>
+            <div class="input-field-group">
+              <label>URL Post Threads (Required)</label>
+              <input type="url" id="param-threads-url" placeholder="https://www.threads.net/@user/post/CODE">
+            </div>
+          </div>
+          <div class="action-row">
+            <button class="btn-run" onclick="executeApi(this, '/api/v1/download/threads', 'GET', {'url':'param-threads-url'})">
+              <i class="fa-solid fa-play"></i> EXECUTE REQUEST
+            </button>
+          </div>
+          <div class="response-view" style="display:none;">
+            <div class="response-bar">
+              <span>OUTPUT RESPONSE</span>
+              <div class="response-actions">
+                <button class="btn-copy-json" onclick="copyJsonOutput(this)"><i class="fa-regular fa-copy"></i> COPY JSON</button>
+                <span class="status-tag ok">200 OK</span>
+              </div>
+            </div>
+            <pre class="response-content"></pre>
+          </div>
+        </div>
+      </div>
+
+      <!-- TikTok Search -->
+      <div class="api-card" data-cat="search" data-title="TikTok Search" data-path="/api/v1/search/tiktok">
+        <div class="api-card-header" onclick="toggleCard(this)">
+          <div class="endpoint-summary">
+            <span class="method-badge method-get">GET</span>
+            <span class="method-badge method-post">POST</span>
+            <span class="endpoint-title">TikTok Search</span>
+            <span class="endpoint-path">/api/v1/search/tiktok</span>
+          </div>
+          <i class="fa-solid fa-chevron-down toggle-icon"></i>
+        </div>
+        <div class="api-card-body">
+          <p class="api-desc">Cari video TikTok by keyword via browser scraper (Playwright). Parameter: q, limit, pages, timeout.</p>
+          <div class="param-box">
+            <div class="param-box-title"><i class="fa-solid fa-sliders"></i> Parameters</div>
+            <div class="input-field-group">
+              <label>Query (Required)</label>
+              <input type="text" id="param-tt-q" placeholder="kucing lucu">
+            </div>
+            <div class="input-field-group">
+              <label>Limit</label>
+              <input type="number" id="param-tt-limit" value="12">
+            </div>
+          </div>
+          <div class="action-row">
+            <button class="btn-run" onclick="executeApi(this, '/api/v1/search/tiktok', 'GET', {'q':'param-tt-q','limit':'param-tt-limit'})">
+              <i class="fa-solid fa-play"></i> EXECUTE REQUEST
+            </button>
+          </div>
+          <div class="response-view" style="display:none;">
+            <div class="response-bar">
+              <span>OUTPUT RESPONSE</span>
+              <div class="response-actions">
+                <button class="btn-copy-json" onclick="copyJsonOutput(this)"><i class="fa-regular fa-copy"></i> COPY JSON</button>
+                <span class="status-tag ok">200 OK</span>
+              </div>
+            </div>
+            <pre class="response-content"></pre>
+          </div>
+        </div>
+      </div>
+
+      <!-- BK Video Embed Stream -->
+      <div class="api-card" data-cat="downloader" data-title="BK Video Embed Stream" data-path="/api/v1/download/bk">
+        <div class="api-card-header" onclick="toggleCard(this)">
+          <div class="endpoint-summary">
+            <span class="method-badge method-get">GET</span>
+            <span class="method-badge method-post">POST</span>
+            <span class="endpoint-title">BK Video Embed Stream</span>
+            <span class="endpoint-path">/api/v1/download/bk</span>
+          </div>
+          <i class="fa-solid fa-chevron-down toggle-icon"></i>
+        </div>
+        <div class="api-card-body">
+          <p class="api-desc">Resolver iframe embed video player /(e|d)/{id} dari multi-domain (xpvid, vdy, vidovr, jwplyr) menjadi direct video URL atau m3u8 stream.</p>
+          <div class="param-box">
+            <div class="param-box-title"><i class="fa-solid fa-sliders"></i> Parameters</div>
+            <div class="input-field-group">
+              <label>URL Embed (Required)</label>
+              <input type="url" id="param-bk-url" placeholder="https://xpvid.cc/e/abc123xyz">
+            </div>
+          </div>
+          <div class="action-row">
+            <button class="btn-run" onclick="executeApi(this, '/api/v1/download/bk', 'GET', {'url':'param-bk-url'})">
+              <i class="fa-solid fa-play"></i> EXECUTE REQUEST
+            </button>
+          </div>
+          <div class="response-view" style="display:none;">
+            <div class="response-bar">
+              <span>OUTPUT RESPONSE</span>
+              <div class="response-actions">
+                <button class="btn-copy-json" onclick="copyJsonOutput(this)"><i class="fa-regular fa-copy"></i> COPY JSON</button>
+                <span class="status-tag ok">200 OK</span>
+              </div>
+            </div>
+            <pre class="response-content"></pre>
+          </div>
+        </div>
+      </div>
+
+      <!-- Spotify Track Downloader -->
+      <div class="api-card" data-cat="downloader" data-title="Spotify Track Downloader" data-path="/api/v1/download/spotify">
+        <div class="api-card-header" onclick="toggleCard(this)">
+          <div class="endpoint-summary">
+            <span class="method-badge method-get">GET</span>
+            <span class="method-badge method-post">POST</span>
+            <span class="endpoint-title">Spotify Track Downloader</span>
+            <span class="endpoint-path">/api/v1/download/spotify</span>
+          </div>
+          <i class="fa-solid fa-chevron-down toggle-icon"></i>
+        </div>
+        <div class="api-card-body">
+          <p class="api-desc">Unduh audio track asli dari link Spotify menggunakan auto matching audio engine berkualitas tinggi lengkap dengan cover artwork HQ, durasi, preview CDN, dan metadata lagu resmi.</p>
+          <div class="param-box">
+            <div class="param-box-title"><i class="fa-solid fa-sliders"></i> Parameters</div>
+            <div class="input-field-group">
+              <label>Spotify Track URL (Required)</label>
+              <input type="url" id="param-spot-dl-url" placeholder="https://open.spotify.com/track/4VTX2s5N7KrQYL7iAHhdyt">
+            </div>
+          </div>
+          <div class="action-row">
+            <button class="btn-run" onclick="executeApi(this, '/api/v1/download/spotify', 'GET', {'url':'param-spot-dl-url'})">
+              <i class="fa-solid fa-play"></i> EXECUTE REQUEST
+            </button>
+          </div>
+          <div class="response-view" style="display:none;">
+            <div class="response-bar">
+              <span>OUTPUT RESPONSE</span>
+              <div class="response-actions">
+                <button class="btn-copy-json" onclick="copyJsonOutput(this)"><i class="fa-regular fa-copy"></i> COPY JSON</button>
+                <span class="status-tag ok">200 OK</span>
+              </div>
+            </div>
+            <pre class="response-content"></pre>
+          </div>
+        </div>
+      </div>
+
+      <!-- Stock Photo Downloader (No-Watermark) -->
+      <div class="api-card" data-cat="downloader" data-title="Stock Photo Downloader (No-Watermark)" data-path="/api/v1/download/stock">
+        <div class="api-card-header" onclick="toggleCard(this)">
+          <div class="endpoint-summary">
+            <span class="method-badge method-get">GET</span>
+            <span class="method-badge method-post">POST</span>
+            <span class="endpoint-title">Stock Photo Downloader (No-Watermark)</span>
+            <span class="endpoint-path">/api/v1/download/stock</span>
+          </div>
+          <i class="fa-solid fa-chevron-down toggle-icon"></i>
+        </div>
+        <div class="api-card-body">
+          <p class="api-desc">Unduh foto kualitas HD tanpa watermark dari situs penyedia stok foto ternama: Shutterstock, Getty Images, dan iStockphoto via perantara steptodown.</p>
+          <div class="param-box">
+            <div class="param-box-title"><i class="fa-solid fa-sliders"></i> Parameters</div>
+            <div class="input-field-group">
+              <label>Stock URL / Asset ID (Required)</label>
+              <input type="text" id="param-stock-url" placeholder="https://www.shutterstock.com/image-photo/2583067397">
+            </div>
+          </div>
+          <div class="action-row">
+            <button class="btn-run" onclick="executeApi(this, '/api/v1/download/stock', 'GET', {'url':'param-stock-url'})">
+              <i class="fa-solid fa-play"></i> EXECUTE REQUEST
+            </button>
+          </div>
+          <div class="response-view" style="display:none;">
+            <div class="response-bar">
+              <span>OUTPUT RESPONSE</span>
+              <div class="response-actions">
+                <button class="btn-copy-json" onclick="copyJsonOutput(this)"><i class="fa-regular fa-copy"></i> COPY JSON</button>
+                <span class="status-tag ok">200 OK</span>
+              </div>
+            </div>
+            <pre class="response-content"></pre>
+          </div>
+        </div>
+      </div>
+
+      <!-- Spotify Track Search -->
+      <div class="api-card" data-cat="tools" data-title="Spotify Track Search" data-path="/api/v1/spotify/search">
+        <div class="api-card-header" onclick="toggleCard(this)">
+          <div class="endpoint-summary">
+            <span class="method-badge method-get">GET</span>
+            <span class="endpoint-title">Spotify Track Search</span>
+            <span class="endpoint-path">/api/v1/spotify/search</span>
+          </div>
+          <i class="fa-solid fa-chevron-down toggle-icon"></i>
+        </div>
+        <div class="api-card-body">
+          <p class="api-desc">Pencarian katalog musik resmi Spotify via Partner GraphQL API. Mengembalikan daftar lagu lengkap dengan ID, cover HQ, album, dan durasi.</p>
+          <div class="param-box">
+            <div class="param-box-title"><i class="fa-solid fa-sliders"></i> Parameters</div>
+            <div class="input-field-group">
+              <label>Kata Kunci Pencarian (Required)</label>
+              <input type="text" id="param-spot-search-q" placeholder="coldplay viva la vida">
+            </div>
+            <div class="input-field-group">
+              <label>Jumlah Output / Limit (Optional)</label>
+              <input type="number" id="param-spot-search-limit" placeholder="5">
+            </div>
+          </div>
+          <div class="action-row">
+            <button class="btn-run" onclick="executeApi(this, '/api/v1/spotify/search', 'GET', {'q':'param-spot-search-q','limit':'param-spot-search-limit'})">
+              <i class="fa-solid fa-play"></i> EXECUTE REQUEST
+            </button>
+          </div>
+          <div class="response-view" style="display:none;">
+            <div class="response-bar">
+              <span>OUTPUT RESPONSE</span>
+              <div class="response-actions">
+                <button class="btn-copy-json" onclick="copyJsonOutput(this)"><i class="fa-regular fa-copy"></i> COPY JSON</button>
+                <span class="status-tag ok">200 OK</span>
+              </div>
+            </div>
+            <pre class="response-content"></pre>
+          </div>
+        </div>
+      </div>
+
+      <!-- LRC Lyrics Extractor (LRCLIB) -->
+      <div class="api-card" data-cat="tools" data-title="LRC Lyrics Extractor (LRCLIB)" data-path="/api/v1/tools/lyrics">
+        <div class="api-card-header" onclick="toggleCard(this)">
+          <div class="endpoint-summary">
+            <span class="method-badge method-get">GET</span>
+            <span class="endpoint-title">LRC Lyrics Extractor (LRCLIB)</span>
+            <span class="endpoint-path">/api/v1/tools/lyrics</span>
+          </div>
+          <i class="fa-solid fa-chevron-down toggle-icon"></i>
+        </div>
+        <div class="api-card-body">
+          <p class="api-desc">Ekstraksi lirik lagu bersih (plain text) dan lirik sinkronisasi timestamp [mm:ss.xx] (syncedLyrics) dari database publik LRCLIB.</p>
+          <div class="param-box">
+            <div class="param-box-title"><i class="fa-solid fa-sliders"></i> Parameters</div>
+            <div class="input-field-group">
+              <label>Judul Lagu / Nama Artis (Required)</label>
+              <input type="text" id="param-lyrics-q" placeholder="coldplay yellow">
+            </div>
+            <div class="input-field-group">
+              <label>Format Lirik (Optional)</label>
+              <select id="param-lyrics-type">
+                <option value="all">Semua (Biasa & Sync)</option>
+                <option value="plain">Lirik Biasa (Plain Text)</option>
+                <option value="synced">Lirik Sinkron (Timestamp [mm:ss.xx])</option>
+              </select>
+            </div>
+          </div>
+          <div class="action-row">
+            <button class="btn-run" onclick="executeApi(this, '/api/v1/tools/lyrics', 'GET', {'q':'param-lyrics-q','type':'param-lyrics-type'})">
+              <i class="fa-solid fa-play"></i> EXECUTE REQUEST
+            </button>
+          </div>
+          <div class="response-view" style="display:none;">
+            <div class="response-bar">
+              <span>OUTPUT RESPONSE</span>
+              <div class="response-actions">
+                <button class="btn-copy-json" onclick="copyJsonOutput(this)"><i class="fa-regular fa-copy"></i> COPY JSON</button>
+                <span class="status-tag ok">200 OK</span>
+              </div>
+            </div>
+            <pre class="response-content"></pre>
+          </div>
+        </div>
+      </div>
+
+      <!-- Shazam Music Recognition -->
+      <div class="api-card" data-cat="tools" data-title="Shazam Music Recognition" data-path="/api/v1/tools/shazam">
+        <div class="api-card-header" onclick="toggleCard(this)">
+          <div class="endpoint-summary">
+            <span class="method-badge method-get">GET</span>
+            <span class="method-badge method-post">POST</span>
+            <span class="endpoint-title">Shazam Music Recognition</span>
+            <span class="endpoint-path">/api/v1/tools/shazam</span>
+          </div>
+          <i class="fa-solid fa-chevron-down toggle-icon"></i>
+        </div>
+        <div class="api-card-body">
+          <p class="api-desc">Pengenalan lagu otomatis dari audio direct link via algoritma DSP FFT, peak recognition, dan Apple Shazam Discovery API.</p>
+          <div class="param-box">
+            <div class="param-box-title"><i class="fa-solid fa-sliders"></i> Parameters</div>
+            <div class="input-field-group">
+              <label>Audio Direct URL (Required)</label>
+              <input type="url" id="param-shazam-url" placeholder="https://example.com/audio-sample.mp3">
+            </div>
+          </div>
+          <div class="action-row">
+            <button class="btn-run" onclick="executeApi(this, '/api/v1/tools/shazam', 'GET', {'url':'param-shazam-url'})">
+              <i class="fa-solid fa-play"></i> EXECUTE REQUEST
+            </button>
+          </div>
+          <div class="response-view" style="display:none;">
+            <div class="response-bar">
+              <span>OUTPUT RESPONSE</span>
+              <div class="response-actions">
+                <button class="btn-copy-json" onclick="copyJsonOutput(this)"><i class="fa-regular fa-copy"></i> COPY JSON</button>
+                <span class="status-tag ok">200 OK</span>
+              </div>
+            </div>
+            <pre class="response-content"></pre>
+          </div>
+        </div>
+      </div>
+
+      <!-- PIHPS Sembako (Bank Indonesia) -->
+      <div class="api-card" data-cat="info" data-title="PIHPS Sembako (Bank Indonesia)" data-path="/api/v1/info/sembako">
+        <div class="api-card-header" onclick="toggleCard(this)">
+          <div class="endpoint-summary">
+            <span class="method-badge method-get">GET</span>
+            <span class="endpoint-title">PIHPS Sembako (Bank Indonesia)</span>
+            <span class="endpoint-path">/api/v1/info/sembako</span>
+          </div>
+          <i class="fa-solid fa-chevron-down toggle-icon"></i>
+        </div>
+        <div class="api-card-body">
+          <p class="api-desc">Data harga pangan strategis dan sembako pasar tradisional resmi Bank Indonesia (Beras, Cabai, Bawang, Daging, Minyak, Telur) per provinsi dan periode/tanggal.</p>
+          <div class="param-box">
+            <div class="param-box-title"><i class="fa-solid fa-sliders"></i> Parameters</div>
+            <div class="input-field-group">
+              <label>Nama / ID Provinsi (Optional)</label>
+              <input type="text" id="param-sembako-prov" placeholder="DKI Jakarta">
+            </div>
+            <div class="input-field-group">
+              <label>Periode / Tanggal ala wabot-go (Optional)</label>
+              <input type="text" id="param-sembako-period" placeholder="-7">
+            </div>
+          </div>
+          <div class="action-row">
+            <button class="btn-run" onclick="executeApi(this, '/api/v1/info/sembako', 'GET', {'provinsi':'param-sembako-prov','periode':'param-sembako-period'})">
+              <i class="fa-solid fa-play"></i> EXECUTE REQUEST
+            </button>
+          </div>
+          <div class="response-view" style="display:none;">
+            <div class="response-bar">
+              <span>OUTPUT RESPONSE</span>
+              <div class="response-actions">
+                <button class="btn-copy-json" onclick="copyJsonOutput(this)"><i class="fa-regular fa-copy"></i> COPY JSON</button>
+                <span class="status-tag ok">200 OK</span>
+              </div>
+            </div>
+            <pre class="response-content"></pre>
+          </div>
+        </div>
+      </div>
+
+      <!-- Klasemen Sepak Bola (Standings) -->
+      <div class="api-card" data-cat="info" data-title="Klasemen Sepak Bola (Standings)" data-path="/api/v1/football/standings">
+        <div class="api-card-header" onclick="toggleCard(this)">
+          <div class="endpoint-summary">
+            <span class="method-badge method-get">GET</span>
+            <span class="endpoint-title">Klasemen Sepak Bola (Standings)</span>
+            <span class="endpoint-path">/api/v1/football/standings</span>
+          </div>
+          <i class="fa-solid fa-chevron-down toggle-icon"></i>
+        </div>
+        <div class="api-card-body">
+          <p class="api-desc">Klasemen resmi liga sepak bola Eropa (posisi, poin, main, menang, seri, kalah, selisih gol, zona degradasi/UCL) dari ESPN.</p>
+          <div class="param-box">
+            <div class="param-box-title"><i class="fa-solid fa-sliders"></i> Parameters</div>
+            <div class="input-field-group">
+              <label>Pilih Liga Sepak Bola (Required)</label>
+              <select id="param-football-standings-league">
+                <option value="eng.1">Premier League (Inggris)</option>
+                <option value="esp.1">La Liga (Spanyol)</option>
+                <option value="ita.1">Serie A (Italia)</option>
+                <option value="ger.1">Bundesliga (Jerman)</option>
+                <option value="fra.1">Ligue 1 (Prancis)</option>
+                <option value="uefa.champions">UEFA Champions League</option>
+              </select>
+            </div>
+          </div>
+          <div class="action-row">
+            <button class="btn-run" onclick="executeApi(this, '/api/v1/football/standings', 'GET', {'league':'param-football-standings-league'})">
+              <i class="fa-solid fa-play"></i> EXECUTE REQUEST
+            </button>
+          </div>
+          <div class="response-view" style="display:none;">
+            <div class="response-bar">
+              <span>OUTPUT RESPONSE</span>
+              <div class="response-actions">
+                <button class="btn-copy-json" onclick="copyJsonOutput(this)"><i class="fa-regular fa-copy"></i> COPY JSON</button>
+                <span class="status-tag ok">200 OK</span>
+              </div>
+            </div>
+            <pre class="response-content"></pre>
+          </div>
+        </div>
+      </div>
+
+      <!-- Jadwal Pertandingan Sepak Bola (Schedule) -->
+      <div class="api-card" data-cat="info" data-title="Jadwal Pertandingan Sepak Bola (Schedule)" data-path="/api/v1/football/schedule">
+        <div class="api-card-header" onclick="toggleCard(this)">
+          <div class="endpoint-summary">
+            <span class="method-badge method-get">GET</span>
+            <span class="endpoint-title">Jadwal Pertandingan Sepak Bola (Schedule)</span>
+            <span class="endpoint-path">/api/v1/football/schedule</span>
+          </div>
+          <i class="fa-solid fa-chevron-down toggle-icon"></i>
+        </div>
+        <div class="api-card-body">
+          <p class="api-desc">Jadwal pertandingan pekan berjalan (Upcoming / Scheduled fixtures) liga top Eropa lengkap dengan jam kickoff dan tim home/away.</p>
+          <div class="param-box">
+            <div class="param-box-title"><i class="fa-solid fa-sliders"></i> Parameters</div>
+            <div class="input-field-group">
+              <label>Pilih Liga Sepak Bola (Required)</label>
+              <select id="param-football-schedule-league">
+                <option value="eng.1">Premier League (Inggris)</option>
+                <option value="esp.1">La Liga (Spanyol)</option>
+                <option value="ita.1">Serie A (Italia)</option>
+                <option value="ger.1">Bundesliga (Jerman)</option>
+                <option value="fra.1">Ligue 1 (Prancis)</option>
+                <option value="uefa.champions">UEFA Champions League</option>
+              </select>
+            </div>
+          </div>
+          <div class="action-row">
+            <button class="btn-run" onclick="executeApi(this, '/api/v1/football/schedule', 'GET', {'league':'param-football-schedule-league'})">
+              <i class="fa-solid fa-play"></i> EXECUTE REQUEST
+            </button>
+          </div>
+          <div class="response-view" style="display:none;">
+            <div class="response-bar">
+              <span>OUTPUT RESPONSE</span>
+              <div class="response-actions">
+                <button class="btn-copy-json" onclick="copyJsonOutput(this)"><i class="fa-regular fa-copy"></i> COPY JSON</button>
+                <span class="status-tag ok">200 OK</span>
+              </div>
+            </div>
+            <pre class="response-content"></pre>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hasil Pertandingan Sepak Bola (Results) -->
+      <div class="api-card" data-cat="info" data-title="Hasil Pertandingan Sepak Bola (Results)" data-path="/api/v1/football/results">
+        <div class="api-card-header" onclick="toggleCard(this)">
+          <div class="endpoint-summary">
+            <span class="method-badge method-get">GET</span>
+            <span class="endpoint-title">Hasil Pertandingan Sepak Bola (Results)</span>
+            <span class="endpoint-path">/api/v1/football/results</span>
+          </div>
+          <i class="fa-solid fa-chevron-down toggle-icon"></i>
+        </div>
+        <div class="api-card-body">
+          <p class="api-desc">Hasil skor akhir pertandingan pekan selesai (Completed / Full Time results) liga top Eropa berserta pencetak skor home/away.</p>
+          <div class="param-box">
+            <div class="param-box-title"><i class="fa-solid fa-sliders"></i> Parameters</div>
+            <div class="input-field-group">
+              <label>Pilih Liga Sepak Bola (Required)</label>
+              <select id="param-football-results-league">
+                <option value="eng.1">Premier League (Inggris)</option>
+                <option value="esp.1">La Liga (Spanyol)</option>
+                <option value="ita.1">Serie A (Italia)</option>
+                <option value="ger.1">Bundesliga (Jerman)</option>
+                <option value="fra.1">Ligue 1 (Prancis)</option>
+                <option value="uefa.champions">UEFA Champions League</option>
+              </select>
+            </div>
+          </div>
+          <div class="action-row">
+            <button class="btn-run" onclick="executeApi(this, '/api/v1/football/results', 'GET', {'league':'param-football-results-league'})">
+              <i class="fa-solid fa-play"></i> EXECUTE REQUEST
+            </button>
+          </div>
+          <div class="response-view" style="display:none;">
+            <div class="response-bar">
+              <span>OUTPUT RESPONSE</span>
+              <div class="response-actions">
+                <button class="btn-copy-json" onclick="copyJsonOutput(this)"><i class="fa-regular fa-copy"></i> COPY JSON</button>
+                <span class="status-tag ok">200 OK</span>
+              </div>
+            </div>
+            <pre class="response-content"></pre>
+          </div>
+        </div>
+      </div>
+
+      <!-- Multi-Engine Web Search -->
+      <div class="api-card" data-cat="search" data-title="Multi-Engine Web Search" data-path="/api/v1/search">
+        <div class="api-card-header" onclick="toggleCard(this)">
+          <div class="endpoint-summary">
+            <span class="method-badge method-get">GET</span>
+            <span class="endpoint-title">Multi-Engine Web Search</span>
+            <span class="endpoint-path">/api/v1/search</span>
+          </div>
+          <i class="fa-solid fa-chevron-down toggle-icon"></i>
+        </div>
+        <div class="api-card-body">
+          <p class="api-desc">Pencarian web instan multi-engine (DuckDuckGo HTML & Google Lite Fallback) menghasilkan judul, snippet, dan URL organik.</p>
+          <div class="param-box">
+            <div class="param-box-title"><i class="fa-solid fa-sliders"></i> Parameters</div>
+            <div class="input-field-group">
+              <label>Kata Kunci / Query (Required)</label>
+              <input type="text" id="param-search-q" placeholder="berita terkini teknologi ai">
+            </div>
+          </div>
+          <div class="action-row">
+            <button class="btn-run" onclick="executeApi(this, '/api/v1/search', 'GET', {'q':'param-search-q'})">
+              <i class="fa-solid fa-play"></i> EXECUTE REQUEST
+            </button>
+          </div>
+          <div class="response-view" style="display:none;">
+            <div class="response-bar">
+              <span>OUTPUT RESPONSE</span>
+              <div class="response-actions">
+                <button class="btn-copy-json" onclick="copyJsonOutput(this)"><i class="fa-regular fa-copy"></i> COPY JSON</button>
+                <span class="status-tag ok">200 OK</span>
+              </div>
+            </div>
+            <pre class="response-content"></pre>
+          </div>
+        </div>
+      </div>
+
+      <!-- Web Reader (Clean Markdown) -->
+      <div class="api-card" data-cat="search" data-title="Web Reader (Clean Markdown)" data-path="/api/v1/reader">
+        <div class="api-card-header" onclick="toggleCard(this)">
+          <div class="endpoint-summary">
+            <span class="method-badge method-get">GET</span>
+            <span class="endpoint-title">Web Reader (Clean Markdown)</span>
+            <span class="endpoint-path">/api/v1/reader</span>
+          </div>
+          <i class="fa-solid fa-chevron-down toggle-icon"></i>
+        </div>
+        <div class="api-card-body">
+          <p class="api-desc">Ekstraksi konten artikel web bersih bebas iklan, navigasi, dan pop-up, lalu dikonversi ke format Markdown murni siap konsumsi LLM.</p>
+          <div class="param-box">
+            <div class="param-box-title"><i class="fa-solid fa-sliders"></i> Parameters</div>
+            <div class="input-field-group">
+              <label>URL Artikel Web (Required)</label>
+              <input type="url" id="param-reader-url" placeholder="https://example.com/artikel-berita">
+            </div>
+          </div>
+          <div class="action-row">
+            <button class="btn-run" onclick="executeApi(this, '/api/v1/reader', 'GET', {'url':'param-reader-url'})">
+              <i class="fa-solid fa-play"></i> EXECUTE REQUEST
+            </button>
+          </div>
+          <div class="response-view" style="display:none;">
+            <div class="response-bar">
+              <span>OUTPUT RESPONSE</span>
+              <div class="response-actions">
+                <button class="btn-copy-json" onclick="copyJsonOutput(this)"><i class="fa-regular fa-copy"></i> COPY JSON</button>
+                <span class="status-tag ok">200 OK</span>
+              </div>
+            </div>
+            <pre class="response-content"></pre>
+          </div>
+        </div>
+      </div>
+
+      <!-- Brat Generator (Canvas) -->
+      <div class="api-card" data-cat="maker" data-title="Brat Generator (Image & Video)" data-path="/api/v1/maker/brat">
+        <div class="api-card-header" onclick="toggleCard(this)">
+          <div class="endpoint-summary">
+            <span class="method-badge method-get">GET</span>
+            <span class="method-badge method-post">POST</span>
+            <span class="endpoint-title">Brat Generator (Image &amp; Video)</span>
+            <span class="endpoint-path">/api/v1/maker/brat</span>
+          </div>
+          <i class="fa-solid fa-chevron-down toggle-icon"></i>
+        </div>
+        <div class="api-card-body">
+          <p class="api-desc">Render stiker Brat aesthetic lokal dengan canvas beresolusi tinggi, true Gaussian blur, dan dukungan emoji warna penuh. Mendukung output format gambar PNG atau animasi video MP4.</p>
+          <div class="param-box">
+            <div class="param-box-title"><i class="fa-solid fa-sliders"></i> Parameters</div>
+            <div class="input-field-group">
+              <label>Teks Brat (Required, mendukung emoji)</label>
+              <input type="text" id="param-brat-text" value="halo sayangg 😂 🔥 ✨">
+            </div>
+            <div class="input-field-group">
+              <label>Tipe Media</label>
+              <select id="param-brat-type">
+                <option value="image" selected>image (PNG Sticker)</option>
+                <option value="video">video (MP4 Animated)</option>
+              </select>
+            </div>
+            <div class="input-field-group">
+              <label>Format Output</label>
+              <select id="param-brat-format">
+                <option value="json" selected>json (Data URL Base64)</option>
+                <option value="raw">raw (Direct Media Binary)</option>
+              </select>
+            </div>
+          </div>
+          <div class="action-row">
+            <button class="btn-run" onclick="executeApi(this, '/api/v1/maker/brat', 'GET', {'text':'param-brat-text','type':'param-brat-type','format':'param-brat-format'})">
+              <i class="fa-solid fa-play"></i> EXECUTE REQUEST
+            </button>
+            <a href="/maker-studio" class="btn-studio-link" title="Buka Visual Configurator di Maker Studio">
+              <i class="fa-solid fa-wand-magic-sparkles"></i> BUKA DI MAKER STUDIO
+            </a>
+          </div>
+          <div class="response-view" style="display:none;">
+            <div class="response-bar">
+              <span>OUTPUT RESPONSE</span>
+              <div class="response-actions">
+                <button class="btn-copy-json" onclick="copyJsonOutput(this)"><i class="fa-regular fa-copy"></i> COPY JSON</button>
+                <span class="status-tag ok">200 OK</span>
+              </div>
+            </div>
+            <pre class="response-content"></pre>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sticker Meme (Smeme) Generator -->
+      <div class="api-card" data-cat="maker" data-title="Sticker Meme (Smeme) Generator" data-path="/api/v1/maker/smeme">
+        <div class="api-card-header" onclick="toggleCard(this)">
+          <div class="endpoint-summary">
+            <span class="method-badge method-get">GET</span>
+            <span class="method-badge method-post">POST</span>
+            <span class="endpoint-title">Sticker Meme (Smeme) Generator</span>
+            <span class="endpoint-path">/api/v1/maker/smeme</span>
+          </div>
+          <i class="fa-solid fa-chevron-down toggle-icon"></i>
+        </div>
+        <div class="api-card-body">
+          <p class="api-desc">Render teks meme Impact bergaris tepi di bagian atas dan bawah gambar secara lokal dengan dukungan penuh karakter emoji.</p>
+          <div class="param-box">
+            <div class="param-box-title"><i class="fa-solid fa-sliders"></i> Parameters</div>
+            <div class="input-field-group">
+              <label>URL Gambar Latar (Required)</label>
+              <input type="url" id="param-smeme-url" value="https://florago.dnsp.my.id/logo.png">
+            </div>
+            <div class="input-field-group">
+              <label>Teks Atas (Mendukung emoji)</label>
+              <input type="text" id="param-smeme-top" value="Keren nih 😂 🔥">
+            </div>
+            <div class="input-field-group">
+              <label>Teks Bawah (Mendukung emoji)</label>
+              <input type="text" id="param-smeme-bottom" value="Gass 🚀 ✨">
+            </div>
+            <div class="input-field-group">
+              <label>Format Output</label>
+              <select id="param-smeme-format">
+                <option value="json" selected>json (Data URL Base64)</option>
+                <option value="raw">raw (Direct Image Binary)</option>
+              </select>
+            </div>
+          </div>
+          <div class="action-row">
+            <button class="btn-run" onclick="executeApi(this, '/api/v1/maker/smeme', 'GET', {'imageUrl':'param-smeme-url','top':'param-smeme-top','bottom':'param-smeme-bottom','format':'param-smeme-format'})">
+              <i class="fa-solid fa-play"></i> EXECUTE REQUEST
+            </button>
+            <a href="/maker-studio" class="btn-studio-link" title="Buka Visual Configurator di Maker Studio">
+              <i class="fa-solid fa-wand-magic-sparkles"></i> BUKA DI MAKER STUDIO
+            </a>
+          </div>
+          <div class="response-view" style="display:none;">
+            <div class="response-bar">
+              <span>OUTPUT RESPONSE</span>
+              <div class="response-actions">
+                <button class="btn-copy-json" onclick="copyJsonOutput(this)"><i class="fa-regular fa-copy"></i> COPY JSON</button>
+                <span class="status-tag ok">200 OK</span>
+              </div>
+            </div>
+            <pre class="response-content"></pre>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- End Endpoints List -->
+
+    <!-- Request History & Live Traffic Log Section -->
+    <div class="history-section">
+      <div class="section-head">
+        <h2><i class="fa-solid fa-clock-rotate-left"></i> Live Request History &amp; Performance</h2>
+        <span class="key-tip" id="historyCount">Showing last 0 requests</span>
+      </div>
+
+      <div class="history-card">
+        <div class="history-table-wrap">
+          <table class="history-table">
+            <thead>
+              <tr>
+                <th class="history-col-time">Waktu</th>
+                <th class="history-col-method">Method</th>
+                <th class="history-col-path">Endpoint Path</th>
+                <th class="history-col-status">Status</th>
+                <th class="history-col-duration">Duration</th>
+                <th class="history-col-ip">Client IP</th>
+                <th class="history-col-detail">Detail</th>
+              </tr>
+            </thead>
+            <tbody id="historyTableBody">
+              <tr>
+                <td colspan="7" class="empty-state" style="text-align:center; padding: 2rem; color:var(--gray-muted);">
+                  Belum ada riwayat request yang tercatat. Silakan jalankan salah satu endpoint di atas!
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      &copy; 2026 FLORA GATEWAY API &bull; ENTERPRISE EDITION &bull; POWERED BY <a href="https://panel.xmpanels.de" target="_blank">XMPANELS</a> &amp; FASTIFY
+    </footer>
+  </div>
+
+  <!-- Auth Modal Dialog -->
+  <div id="authModal" class="modal-backdrop" style="display: none;" onclick="if(event.target===this) closeAuthModal()">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3><i class="fa-solid fa-shield-halved" style="color:var(--orange);"></i> Developer Authentication</h3>
+        <button class="modal-close" onclick="closeAuthModal()" aria-label="Tutup">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p class="modal-desc">
+          Masukkan <strong>Kata Rahasia Admin</strong> Anda untuk mengautentikasi Developer Console dan membuka akses pengujian endpoint interaktif.
+        </p>
+        <div class="modal-input-group">
+          <label for="modalApiKeyInput">Kata Rahasia Admin</label>
+          <div class="modal-input-wrap">
+            <i class="fa-solid fa-key modal-prefix-icon"></i>
+            <input type="password" id="modalApiKeyInput" placeholder="Masukkan kata rahasia admin..." onkeydown="if(event.key==='Enter') submitLogin()">
+            <button type="button" class="eye-btn" onclick="toggleModalEye()" title="Lihat/Sembunyikan">
+              <i id="modalEyeIcon" class="fa-solid fa-eye"></i>
+            </button>
+          </div>
+          <div id="authErrorMsg" class="modal-error" style="display: none;"></div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-modal-cancel" onclick="closeAuthModal()">Batal</button>
+        <button class="btn-modal-submit" id="btnSubmitAuth" onclick="submitLogin()">
+          <i class="fa-solid fa-unlock"></i> Verifikasi &amp; Masuk
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Custom API Key Modal Dialog -->
+  <div id="customKeyModal" class="modal-backdrop" style="display: none;" onclick="if(event.target===this) closeCustomKeyModal()">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3><i class="fa-solid fa-pen-to-square" style="color:var(--orange);"></i> Custom API Key</h3>
+        <button class="modal-close" onclick="closeCustomKeyModal()" aria-label="Tutup">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p class="modal-desc">
+          Masukkan <strong>Secret API Key baru</strong> yang Anda inginkan (panjang 6-64 karakter alfanumerik / simbol, tanpa spasi). Perubahan ini langsung aktif di server dan tersimpan secara permanen.
+        </p>
+        <div class="modal-input-group">
+          <label for="customApiKeyInput">API Key Baru</label>
+          <div class="modal-input-wrap">
+            <i class="fa-solid fa-key modal-prefix-icon"></i>
+            <input type="text" id="customApiKeyInput" placeholder="Contoh: flora_custom_key_2026" onkeydown="if(event.key==='Enter') submitCustomKey()">
+          </div>
+          <div id="customKeyErrorMsg" class="modal-error" style="display: none;"></div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-modal-cancel" onclick="closeCustomKeyModal()">Batal</button>
+        <button class="btn-modal-submit" id="btnSubmitCustomKey" onclick="submitCustomKey()">
+          <i class="fa-solid fa-floppy-disk"></i> Simpan API Key Baru
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Request Detail Modal Dialog -->
+  <div id="detailModal" class="modal-backdrop" style="display: none;" onclick="if(event.target===this) closeDetailModal()">
+    <div class="modal-box modal-wide">
+      <div class="modal-header">
+        <h3><i class="fa-solid fa-code" style="color:var(--orange);"></i> Request Detail</h3>
+        <button class="modal-close" onclick="closeDetailModal()" aria-label="Tutup">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div id="detailMeta" class="modal-meta"></div>
+        <pre id="detailJson" class="json-viewer">Memuat...</pre>
+        <div id="detailNotice" class="detail-notice" style="display: none;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="toastContainer" class="toast-container"></div>
+
+  <script>
+    // --- Theme Switcher (Dark / Light Mode) ---
+    function initTheme() {
+      const current = document.documentElement.getAttribute('data-theme') || 'dark';
+      updateThemeIcon(current);
+    }
+
+    function toggleTheme() {
+      const current = document.documentElement.getAttribute('data-theme') || 'dark';
+      const target = current === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', target);
+      try {
+        localStorage.setItem('flora_theme', target);
+      } catch (e) {}
+      updateThemeIcon(target);
+    }
+
+    function updateThemeIcon(theme) {
+      const icon = document.getElementById('themeIcon');
+      if (!icon) return;
+      if (theme === 'light') {
+        icon.className = 'fa-solid fa-sun';
+        icon.style.color = '#ff9800';
+      } else {
+        icon.className = 'fa-solid fa-moon';
+        icon.style.color = '';
+      }
+    }
+
+    // --- Toast Notifications ---
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toastContainer');
+      if (!container) return;
+      const toast = document.createElement('div');
+      toast.className = `toast-msg ${type}`;
+      const icon = type === 'success' ? 'fa-circle-check' : (type === 'error' ? 'fa-triangle-exclamation' : 'fa-circle-info');
+      toast.innerHTML = `<i class="fa-solid ${icon}"></i> <span>${message}</span>`;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(-10px)';
+        toast.style.transition = 'all 0.25s ease-out';
+        setTimeout(() => toast.remove(), 250);
+      }, 3000);
+    }
+
+    // --- Authentication & Secret Key Security ---
+    function initAuth() {
+      try {
+        const savedKey = localStorage.getItem('flora_api_key');
+        if (savedKey) {
+          verifyAndApplyKey(savedKey);
+        } else {
+          setAuthState(false);
+        }
+      } catch (e) {
+        setAuthState(false);
+      }
+
+      // Close modal on Escape
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closeAuthModal();
+          closeCustomKeyModal();
+        }
+      });
+    }
+
+    function setAuthState(isAuth, key = '') {
+      const input = document.getElementById('apiKeyInput');
+      const badge = document.getElementById('authBadge');
+      const authBtn = document.getElementById('authActionBtn');
+      const headerAuthBtn = document.getElementById('headerAuthBtn');
+      const headerAuthIcon = document.getElementById('headerAuthIcon');
+      const headerAuthText = document.getElementById('headerAuthText');
+      const eyeBtn = document.getElementById('btnEyeToggle');
+      const copyBtn = document.getElementById('btnCopyKey');
+      const editBtn = document.getElementById('btnEditKey');
+      const statusText = document.getElementById('authStatusText');
+
+      if (isAuth) {
+        input.value = key;
+        input.type = 'password';
+        input.readOnly = true;
+        badge.className = 'auth-badge unlocked';
+        badge.innerHTML = '<i class="fa-solid fa-shield-check"></i> Authenticated Admin';
+        authBtn.className = 'btn-auth-action btn-auth-logout';
+        authBtn.innerHTML = '<i class="fa-solid fa-arrow-right-from-bracket"></i> Logout';
+        authBtn.onclick = logoutAdmin;
+
+        headerAuthBtn.onclick = logoutAdmin;
+        headerAuthIcon.className = 'fa-solid fa-lock-open';
+        headerAuthText.innerText = 'Logout';
+        headerAuthBtn.style.color = '#34d399';
+
+        if (editBtn) editBtn.style.display = 'inline-flex';
+        eyeBtn.style.display = 'inline-flex';
+        copyBtn.style.display = 'inline-flex';
+        if (statusText) {
+          statusText.innerHTML = 'Sesi aktif. API Key tersimpan privat di <strong>Local Vault</strong> browser Anda.';
+        }
+      } else {
+        input.value = '';
+        input.type = 'password';
+        input.readOnly = false;
+        input.placeholder = 'Masukkan Kata Rahasia Admin untuk membuka konsol...';
+        badge.className = 'auth-badge locked';
+        badge.innerHTML = '<i class="fa-solid fa-lock"></i> Guest Mode (Read Only)';
+        authBtn.className = 'btn-auth-action btn-auth-login';
+        authBtn.innerHTML = '<i class="fa-solid fa-unlock"></i> Unlock Console';
+        authBtn.onclick = quickAuthSubmit;
+
+        headerAuthBtn.onclick = () => openAuthModal();
+        headerAuthIcon.className = 'fa-solid fa-lock';
+        headerAuthText.innerText = 'Login';
+        headerAuthBtn.style.color = '';
+
+        if (editBtn) editBtn.style.display = 'none';
+        eyeBtn.style.display = 'none';
+        copyBtn.style.display = 'none';
+        if (statusText) {
+          statusText.innerHTML = 'Console dalam mode baca. Masukkan Kata Rahasia Admin untuk mengaktifkan pengujian interaktif &amp; eksekusi live endpoint.';
+        }
+      }
+    }
+
+    async function loginWithPassphrase(passphrase) {
+      if (!passphrase) return { success: false, message: 'Kata rahasia tidak boleh kosong.' };
+      try {
+        const res = await fetch('/api/v1/auth/login', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({ passphrase })
+        });
+        const data = await res.json();
+        if (res.ok && data.success && data.apiKey) {
+          try { localStorage.setItem('flora_api_key', data.apiKey); } catch (e) {}
+          setAuthState(true, data.apiKey);
+          return { success: true, apiKey: data.apiKey };
+        } else {
+          return { success: false, message: data.error || 'Kata rahasia salah atau tidak valid.' };
+        }
+      } catch (err) {
+        return { success: false, message: 'Gagal terhubung ke server autentikasi: ' + err.message };
+      }
+    }
+
+    async function verifyAndApplyKey(key) {
+      if (!key) return false;
+      try {
+        const res = await fetch('/api/v1/auth/verify', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'X-API-Key': key
+          },
+          body: JSON.stringify({ apiKey: key })
+        });
+        const data = await res.json();
+        if (data.success) {
+          try { localStorage.setItem('flora_api_key', key); } catch (e) {}
+          setAuthState(true, key);
+          return true;
+        } else {
+          try { localStorage.removeItem('flora_api_key'); } catch (e) {}
+          setAuthState(false);
+          return false;
+        }
+      } catch (err) {
+        return false;
+      }
+    }
+
+    async function quickAuthSubmit() {
+      const input = document.getElementById('apiKeyInput');
+      const val = input.value.trim();
+      const btn = document.getElementById('authActionBtn');
+
+      if (!val) {
+        openAuthModal('Silakan masukkan kata rahasia admin.');
+        return;
+      }
+
+      btn.disabled = true;
+      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Checking...';
+
+      const result = await loginWithPassphrase(val);
+      btn.disabled = false;
+
+      if (result.success) {
+        showToast('Autentikasi Berhasil! Console Unlocked.', 'success');
+      } else {
+        showToast(result.message || 'Kata rahasia salah atau tidak valid.', 'error');
+        input.focus();
+        input.select();
+      }
+    }
+
+    function openAuthModal(msg) {
+      const modal = document.getElementById('authModal');
+      const errorMsg = document.getElementById('authErrorMsg');
+      const input = document.getElementById('modalApiKeyInput');
+      if (errorMsg) {
+        if (msg) {
+          errorMsg.innerText = msg;
+          errorMsg.style.display = 'flex';
+        } else {
+          errorMsg.style.display = 'none';
+        }
+      }
+      modal.style.display = 'flex';
+      setTimeout(() => input.focus(), 120);
+    }
+
+    function closeAuthModal() {
+      const modal = document.getElementById('authModal');
+      modal.style.display = 'none';
+    }
+
+    async function submitLogin() {
+      const input = document.getElementById('modalApiKeyInput');
+      const btn = document.getElementById('btnSubmitAuth');
+      const errorEl = document.getElementById('authErrorMsg');
+      const val = input.value.trim();
+
+      if (!val) {
+        errorEl.innerText = 'Kata rahasia tidak boleh kosong.';
+        errorEl.style.display = 'flex';
+        input.focus();
+        return;
+      }
+
+      btn.disabled = true;
+      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Verifikasi...';
+      errorEl.style.display = 'none';
+
+      try {
+        const result = await loginWithPassphrase(val);
+        if (result.success) {
+          closeAuthModal();
+          input.value = '';
+          showToast('Autentikasi Berhasil! Selamat datang, Admin.', 'success');
+        } else {
+          errorEl.innerText = result.message || 'Kata rahasia salah atau tidak valid. Silakan coba lagi.';
+          errorEl.style.display = 'flex';
+          input.focus();
+        }
+      } catch (err) {
+        errorEl.innerText = 'Gagal menghubungi server: ' + err.message;
+        errorEl.style.display = 'flex';
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = '<i class="fa-solid fa-unlock"></i> Verifikasi &amp; Masuk';
+      }
+    }
+
+    function logoutAdmin() {
+      try {
+        localStorage.removeItem('flora_api_key');
+      } catch (e) {}
+      setAuthState(false);
+      showToast('Sesi Berakhir. Kembali ke mode Guest.', 'info');
+    }
+
+    function toggleKeyVisibility() {
+      const input = document.getElementById('apiKeyInput');
+      const icon = document.getElementById('eyeIcon');
+      if (input.type === 'password') {
+        input.type = 'text';
+        icon.className = 'fa-solid fa-eye-slash';
+      } else {
+        input.type = 'password';
+        icon.className = 'fa-solid fa-eye';
+      }
+    }
+
+    function toggleModalEye() {
+      const input = document.getElementById('modalApiKeyInput');
+      const icon = document.getElementById('modalEyeIcon');
+      if (input.type === 'password') {
+        input.type = 'text';
+        icon.className = 'fa-solid fa-eye-slash';
+      } else {
+        input.type = 'password';
+        icon.className = 'fa-solid fa-eye';
+      }
+    }
+
+    async function copyApiKey() {
+      const input = document.getElementById('apiKeyInput');
+      const apiKey = input.value.trim();
+      if (!apiKey) return;
+      try {
+        await navigator.clipboard.writeText(apiKey);
+        const icon = document.getElementById('copyKeyIcon');
+        icon.className = 'fa-solid fa-check';
+        showToast('API Key disalin ke clipboard!', 'success');
+        setTimeout(() => { icon.className = 'fa-solid fa-copy'; }, 2000);
+      } catch (err) {
+        showToast('Gagal menyalin key.', 'error');
+      }
+    }
+
+    function openCustomKeyModal() {
+      const modal = document.getElementById('customKeyModal');
+      const input = document.getElementById('customApiKeyInput');
+      const errEl = document.getElementById('customKeyErrorMsg');
+      const currentKey = localStorage.getItem('flora_api_key') || '';
+      if (errEl) errEl.style.display = 'none';
+      if (input) input.value = currentKey;
+      modal.style.display = 'flex';
+      setTimeout(() => { if (input) { input.focus(); input.select(); } }, 120);
+    }
+
+    function closeCustomKeyModal() {
+      const modal = document.getElementById('customKeyModal');
+      if (modal) modal.style.display = 'none';
+    }
+
+    async function submitCustomKey() {
+      const input = document.getElementById('customApiKeyInput');
+      const btn = document.getElementById('btnSubmitCustomKey');
+      const errEl = document.getElementById('customKeyErrorMsg');
+      const newKey = input.value.trim();
+      const currentKey = localStorage.getItem('flora_api_key') || '';
+
+      if (!newKey) {
+        errEl.innerText = 'API Key baru tidak boleh kosong.';
+        errEl.style.display = 'flex';
+        input.focus();
+        return;
+      }
+
+      if (newKey.length < 6 || newKey.length > 64) {
+        errEl.innerText = 'Panjang API Key harus antara 6 hingga 64 karakter.';
+        errEl.style.display = 'flex';
+        input.focus();
+        return;
+      }
+
+      if (/\s/.test(newKey)) {
+        errEl.innerText = 'API Key tidak boleh mengandung spasi.';
+        errEl.style.display = 'flex';
+        input.focus();
+        return;
+      }
+
+      btn.disabled = true;
+      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Menyimpan...';
+      errEl.style.display = 'none';
+
+      try {
+        const res = await fetch('/api/v1/auth/apikey', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'X-API-Key': currentKey
+          },
+          body: JSON.stringify({ newApiKey: newKey })
+        });
+        const data = await res.json();
+        if (res.ok && data.success) {
+          try { localStorage.setItem('flora_api_key', data.apiKey); } catch (e) {}
+          setAuthState(true, data.apiKey);
+          closeCustomKeyModal();
+          showToast('API Key berhasil diubah secara permanen!', 'success');
+        } else {
+          errEl.innerText = data.error || 'Gagal mengubah API Key.';
+          errEl.style.display = 'flex';
+          input.focus();
+        }
+      } catch (err) {
+        errEl.innerText = 'Gagal menghubungi server: ' + err.message;
+        errEl.style.display = 'flex';
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = '<i class="fa-solid fa-floppy-disk"></i> Simpan API Key Baru';
+      }
+    }
+
+    function toggleCard(headerEl) {
+      const card = headerEl.parentElement;
+      card.classList.toggle('open');
+    }
+
+    function filterCategory(cat, btn) {
+      document.querySelectorAll('.pill-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      const cards = document.querySelectorAll('.api-card');
+      cards.forEach(card => {
+        if (cat === 'all' || card.getAttribute('data-cat') === cat) {
+          card.style.display = 'block';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+
+    function filterEndpoints() {
+      const q = document.getElementById('filterInput').value.toLowerCase();
+      const cards = document.querySelectorAll('.api-card');
+      cards.forEach(card => {
+        const title = card.getAttribute('data-title').toLowerCase();
+        const path = card.getAttribute('data-path').toLowerCase();
+        if (title.includes(q) || path.includes(q)) {
+          card.style.display = 'block';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+
+    async function loadStats() {
+      try {
+        const res = await fetch('/api/v1/health');
+        if (res.ok) {
+          const d = await res.json();
+          if (d.memory) {
+            document.getElementById('statRam').innerText = d.memory.rssMB + ' MB';
+          }
+          if (d.uptime) {
+            const m = Math.floor(d.uptime / 60);
+            const h = Math.floor(m / 60);
+            document.getElementById('statUptime').innerText = h > 0 ? h + 'j ' + (m % 60) + 'm' : m + 'm';
+          }
+
+          if (d.stats) {
+            document.getElementById('statTotal').innerText = d.stats.total;
+            document.getElementById('statSuccess').innerText = d.stats.success;
+            document.getElementById('statFailed').innerText = d.stats.failed;
+            document.getElementById('statRate').innerText = d.stats.successRate + '%';
+
+            if (Array.isArray(d.stats.history)) {
+              renderHistoryTable(d.stats.history);
+            }
+          }
+        }
+      } catch (err) {
+        console.error('Failed to load stats:', err);
+      }
+    }
+
+    const historyCache = new Map();
+
+    function renderHistoryTable(history) {
+      const tbody = document.getElementById('historyTableBody');
+      const counter = document.getElementById('historyCount');
+      if (!tbody) return;
+
+      const rows = Array.isArray(history) ? history : [];
+      historyCache.clear();
+      rows.forEach(item => historyCache.set(String(item.id), item));
+      counter.innerText = 'Showing last ' + rows.length + ' API requests';
+
+      if (rows.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="7" class="empty-state" style="text-align:center; padding: 2rem; color:var(--gray-muted);">Belum ada riwayat request yang tercatat. Silakan jalankan salah satu endpoint di atas!</td></tr>';
+        return;
+      }
+
+      let html = '';
+      rows.forEach(item => {
+        let pillClass = 's2xx';
+        if (item.status >= 400 && item.status < 500) pillClass = 's4xx';
+        if (item.status >= 500) pillClass = 's5xx';
+
+        const methodBadge = item.method === 'GET' 
+          ? '<span class="method-badge method-get">GET</span>' 
+          : '<span class="method-badge method-post">POST</span>';
+
+        const detailDisabled = !item.hasOutput && !item.outputTruncated;
+        const detailTitle = item.outputTruncated
+          ? 'Response terlalu besar untuk disimpan'
+          : (item.hasOutput ? 'Lihat output JSON' : 'Response bukan JSON');
+
+        html += `
+          <tr>
+            <td class="history-col-time" style="color:var(--gray-muted); font-size:0.75rem;">${item.time}</td>
+            <td class="history-col-method">${methodBadge}</td>
+            <td class="history-col-path" title="${escapeHtml(item.path)}" style="font-weight:600; color:var(--white); cursor:default;">${escapeHtml(item.path)}</td>
+            <td class="history-col-status"><span class="status-code-pill ${pillClass}">${item.status}</span></td>
+            <td class="history-col-duration" style="color:${item.durationMs > 2000 ? 'var(--orange)' : '#34d399'}; font-weight:700;">${item.durationMs} ms</td>
+            <td class="history-col-ip" style="color:var(--gray-muted); font-size:0.75rem;">${escapeHtml(item.ip)}</td>
+            <td class="history-col-detail">
+              <button class="btn-detail" onclick="openDetailModal(${item.id})" ${detailDisabled ? 'disabled' : ''} title="${detailTitle}">
+                <i class="fa-solid fa-code"></i> JSON
+              </button>
+            </td>
+          </tr>
+        `;
+      });
+      tbody.innerHTML = html;
+    }
+
+    function closeDetailModal() {
+      const modal = document.getElementById('detailModal');
+      if (modal) modal.style.display = 'none';
+    }
+
+    function statusPillClass(status) {
+      if (status >= 500) return 's5xx';
+      if (status >= 400) return 's4xx';
+      return 's2xx';
+    }
+
+    function formatBytes(bytes) {
+      if (!bytes) return '0 B';
+      if (bytes < 1024) return bytes + ' B';
+      if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB';
+      return (bytes / 1024 / 1024).toFixed(2) + ' MB';
+    }
+
+    async function openDetailModal(id) {
+      const entry = historyCache.get(String(id));
+      if (!entry) return;
+
+      const modal = document.getElementById('detailModal');
+      const meta = document.getElementById('detailMeta');
+      const pre = document.getElementById('detailJson');
+      const notice = document.getElementById('detailNotice');
+
+      const methodClass = entry.method === 'GET' ? 'method-get' : 'method-post';
+      meta.innerHTML =
+        '<span class="method-badge ' + methodClass + '">' + escapeHtml(entry.method) + '</span>' +
+        '<span class="status-code-pill ' + statusPillClass(entry.status) + '">' + entry.status + '</span>' +
+        '<span>' + entry.durationMs + ' ms</span>' +
+        '<span>' + escapeHtml(entry.time) + '</span>' +
+        '<span style="flex-basis:100%; color:var(--white);">' + escapeHtml(entry.path) + '</span>';
+
+      pre.textContent = '';
+      notice.style.display = 'none';
+      notice.textContent = '';
+
+      if (entry.outputTruncated) {
+        notice.textContent = 'Response terlalu besar (' + formatBytes(entry.outputBytes) + '), melebihi batas 32 KB sehingga tidak disimpan.';
+        notice.style.display = 'block';
+        modal.style.display = 'flex';
+        return;
+      }
+
+      if (!entry.hasOutput) {
+        notice.textContent = 'Response ini bukan JSON (atau tidak memiliki body), jadi detail tidak tersedia.';
+        notice.style.display = 'block';
+        modal.style.display = 'flex';
+        return;
+      }
+
+      const apiKey = document.getElementById('apiKeyInput').value.trim();
+      if (!apiKey) {
+        openAuthModal('Autentikasi Diperlukan: masukkan kata rahasia admin untuk melihat detail output JSON.');
+        return;
+      }
+
+      pre.textContent = 'Memuat...';
+      modal.style.display = 'flex';
+
+      try {
+        const res = await fetch('/api/v1/health/requests/' + encodeURIComponent(entry.id), {
+          headers: { 'X-API-Key': apiKey }
+        });
+
+        if (res.status === 401) {
+          closeDetailModal();
+          openAuthModal('Sesi tidak valid. Silakan autentikasi ulang untuk melihat detail output JSON.');
+          return;
+        }
+
+        const data = await res.json();
+        if (!res.ok || !data.success) {
+          pre.textContent = '';
+          notice.textContent = (data && data.error) ? data.error : 'Gagal mengambil detail request.';
+          notice.style.display = 'block';
+          return;
+        }
+
+        const output = data.request ? data.request.output : null;
+        if (!output) {
+          pre.textContent = '';
+          notice.textContent = 'Output tidak tersedia (mungkin request sudah keluar dari riwayat).';
+          notice.style.display = 'block';
+          return;
+        }
+
+        let pretty = output;
+        try {
+          pretty = JSON.stringify(JSON.parse(output), null, 2);
+        } catch (e) {
+          // bukan JSON valid; tampilkan apa adanya
+        }
+        pre.textContent = pretty;
+      } catch (err) {
+        pre.textContent = '';
+        notice.textContent = 'Gagal mengambil detail request: ' + err.message;
+        notice.style.display = 'block';
+      }
+    }
+
+    function escapeHtml(str) {
+      if (!str) return '';
+      return String(str).replace(/[&<>"']/g, function(m) {
+        return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m];
+      });
+    }
+
+    async function executeApi(btn, path, method, paramMap) {
+      const cardBody = btn.closest('.api-card-body');
+      const resView = cardBody.querySelector('.response-view');
+      const resContent = cardBody.querySelector('.response-content');
+      const statusTag = cardBody.querySelector('.status-tag');
+      const apiKey = document.getElementById('apiKeyInput').value.trim();
+
+      if (!apiKey) {
+        openAuthModal('Autentikasi Diperlukan: Silakan masukkan Kata Rahasia Admin untuk membuka konsol dan mengeksekusi request.');
+        return;
+      }
+
+      const params = new URLSearchParams();
+      for (const [key, elementId] of Object.entries(paramMap)) {
+        const input = document.getElementById(elementId);
+        if (input && input.value.trim()) {
+          params.append(key, input.value.trim());
+        }
+      }
+
+      // Selalu sertakan apiKey agar endpoint URL yang digenerate bisa langsung dieksekusi di browser atau bot luar
+      if (apiKey) {
+        params.append('apiKey', apiKey);
+      }
+
+      const queryString = params.toString() ? '?' + params.toString() : '';
+      const fullUrl = path + queryString;
+      const fullEndpointUrl = window.location.origin + fullUrl;
+
+      // Injeksi atau perbarui kotak ENDPOINT URL di dalam response-view
+      let urlBox = resView.querySelector('.endpoint-url-box');
+      if (!urlBox) {
+        urlBox = document.createElement('div');
+        urlBox.className = 'endpoint-url-box';
+        resView.insertBefore(urlBox, resView.firstChild);
+      }
+
+      urlBox.innerHTML = `
+        <div class="endpoint-url-header">
+          <span class="endpoint-url-label"><i class="fa-solid fa-link"></i> ENDPOINT REQUEST URL</span>
+          <div class="endpoint-url-actions">
+            <button type="button" class="btn-copy-url" onclick="copyDirectText(this, '${escapeHtml(fullEndpointUrl)}')">
+              <i class="fa-regular fa-copy"></i> COPY URL
+            </button>
+            <a href="${escapeHtml(fullEndpointUrl)}" target="_blank" rel="noopener noreferrer" class="btn-open-url">
+              <i class="fa-solid fa-arrow-up-right-from-square"></i> OPEN
+            </a>
+          </div>
+        </div>
+        <div class="endpoint-url-bar">
+          <span class="url-method-tag">${escapeHtml(method)}</span>
+          <a href="${escapeHtml(fullEndpointUrl)}" target="_blank" rel="noopener noreferrer" class="endpoint-url-link" title="Buka URL endpoint di tab baru">${escapeHtml(fullEndpointUrl)}</a>
+        </div>
+      `;
+
+      resView.style.display = 'block';
+      resContent.innerText = '// Sending request to ' + fullUrl + ' ...';
+      statusTag.innerText = 'WAITING';
+      statusTag.className = 'status-tag';
+
+      btn.disabled = true;
+      btn.style.opacity = '0.5';
+
+      try {
+        const res = await fetch(fullUrl, {
+          method: method,
+          headers: {
+            'X-API-Key': apiKey,
+            'Accept': 'application/json'
+          }
+        });
+
+        const contentType = res.headers.get('content-type') || '';
+        const isOk = res.status >= 200 && res.status < 300;
+        statusTag.innerText = res.status + (isOk ? ' OK' : ' ERROR');
+        statusTag.className = 'status-tag ' + (isOk ? 'ok' : 'err');
+
+        if (contentType.includes('application/json')) {
+          const data = await res.json();
+          resContent.innerText = JSON.stringify(data, null, 2);
+        } else if (contentType.includes('image/') || contentType.includes('video/')) {
+          resContent.innerText = `// Binary Media Received (${contentType})\n// Direct URL: ${fullEndpointUrl}`;
+        } else {
+          resContent.innerText = await res.text();
+        }
+      } catch (err) {
+        statusTag.innerText = 'CLIENT ERROR';
+        statusTag.className = 'status-tag err';
+        resContent.innerText = JSON.stringify({ error: err.message }, null, 2);
+      } finally {
+        btn.disabled = false;
+        btn.style.opacity = '1';
+        loadStats();
+      }
+    }
+
+    async function copyDirectText(btn, text) {
+      if (!text) return;
+      try {
+        await navigator.clipboard.writeText(text);
+      } catch (err) {
+        const textarea = document.createElement('textarea');
+        textarea.value = text;
+        document.body.appendChild(textarea);
+        textarea.select();
+        document.execCommand('copy');
+        document.body.removeChild(textarea);
+      }
+      const originalHtml = btn.innerHTML;
+      btn.classList.add('copied');
+      btn.innerHTML = '<i class="fa-solid fa-check"></i> COPIED!';
+      setTimeout(() => {
+        btn.classList.remove('copied');
+        btn.innerHTML = originalHtml;
+      }, 2000);
+    }
+
+    async function copyJsonOutput(btn) {
+      const resView = btn.closest('.response-view');
+      const contentEl = resView.querySelector('.response-content');
+      if (!contentEl) return;
+      const text = contentEl.innerText.trim();
+      if (!text || text.startsWith('// Sending request')) return;
+
+      try {
+        await navigator.clipboard.writeText(text);
+        const originalHtml = btn.innerHTML;
+        btn.classList.add('copied');
+        btn.innerHTML = '<i class="fa-solid fa-check"></i> COPIED!';
+        setTimeout(() => {
+          btn.classList.remove('copied');
+          btn.innerHTML = originalHtml;
+        }, 2000);
+      } catch (err) {
+        const textarea = document.createElement('textarea');
+        textarea.value = text;
+        document.body.appendChild(textarea);
+        textarea.select();
+        document.execCommand('copy');
+        document.body.removeChild(textarea);
+
+        const originalHtml = btn.innerHTML;
+        btn.classList.add('copied');
+        btn.innerHTML = '<i class="fa-solid fa-check"></i> COPIED!';
+        setTimeout(() => {
+          btn.classList.remove('copied');
+          btn.innerHTML = originalHtml;
+        }, 2000);
+      }
+    }
+
+    initTheme();
+    initAuth();
+    loadStats();
+    setInterval(loadStats, 30000);
+  </script>
+</body>
+</html>
